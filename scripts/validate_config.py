@@ -86,6 +86,7 @@ def main() -> None:
         'China.list,🔒 国内服务',
         'GEOIP,CN,🔒 国内服务',
         'FINAL,DIRECT',
+        'DOMAIN-SUFFIX,getapril.com,🇺🇸 美国节点',
         'Mailcom-US.list,🇺🇸 美国节点',
         'US-Apps.list,💵 美国金融',
         'UK-Finance.list,💷 英国金融',
