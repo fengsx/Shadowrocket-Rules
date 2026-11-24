@@ -1,0 +1,8 @@
+# NAME: FSM-HK
+# DESC: FSM Global / FSMOne Hong Kong
+# FSM Global Hong Kong current domain
+DOMAIN-SUFFIX,fsmglobal.hk
+# FSMOne Hong Kong legacy and account domains
+DOMAIN-SUFFIX,fsmone.com.hk
+# Fundsupermart Hong Kong legacy and secure service domains
+DOMAIN-SUFFIX,fundsupermart.com.hk

@@ -89,6 +89,7 @@ def main() -> None:
         'DOMAIN-SUFFIX,getapril.com,🇺🇸 美国节点',
         'Mailcom-US.list,🇺🇸 美国节点',
         'US-Apps.list,💵 美国金融',
+        'FSM-HK.list,💳 香港金融',
         'UK-Finance.list,💷 英国金融',
         'DOMAIN-SUFFIX,qoder.com,DIRECT',
         'DOMAIN-SUFFIX,qoder.cn,DIRECT',
@@ -111,6 +112,7 @@ def main() -> None:
         '📚 学术网站 = select,🏠 家宽节点',
         '🤖 AI 服务 = fallback,🇺🇸 美国住宅,🇺🇸 美国普通,REJECT',
         '💵 美国金融 = fallback,🇺🇸 美国住宅,🇺🇸 美国普通,REJECT',
+        '💳 香港金融 = fallback,🇭🇰 香港家宽,🇭🇰 香港普通,REJECT',
         '🇺🇸 美国住宅 = url-test',
         '🇬🇧 英国住宅 = url-test',
         '🇺🇸 美国普通 = url-test',
@@ -152,6 +154,10 @@ def main() -> None:
     for item in ['interactivebrokers.com', 'interactivebrokers.com.hk', 'ibkr.com', 'pangeamoneytransfer.com', 'foldapp.com', 'creditkarma.com', 'capitaloneshopping.com', 'revolut.com', 'lemfi.com', 'lemfiapp.com']:
         if item not in us_apps:
             raise RuntimeError(f'US-Apps.list 缺少盈透域名：{item}')
+    fsm_hk = (ROOT / 'FSM-HK.list').read_text().splitlines()
+    for item in ['DOMAIN-SUFFIX,fsmglobal.hk', 'DOMAIN-SUFFIX,fsmone.com.hk', 'DOMAIN-SUFFIX,fundsupermart.com.hk']:
+        if item not in fsm_hk:
+            raise RuntimeError(f'FSM-HK.list 缺少香港域名：{item}')
     mailcom_us = (ROOT / 'Mailcom-US.list').read_text().splitlines()
     for item in [
         'DOMAIN-SUFFIX,mail.com', 'DOMAIN-SUFFIX,email.com',

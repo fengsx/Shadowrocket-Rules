@@ -14,6 +14,9 @@ UPSTREAM_RAW = 'https://raw.githubusercontent.com/LingJingMaster/Shadowrocket-Ru
 UK_GROUP = '🇬🇧 英国节点 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=0,timeout=5,policy-regex-filter=🇬🇧|英国|UK|London|LHR'
 KR_GROUP = '🇰🇷 韩国节点 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=0,timeout=5,policy-regex-filter=🇰🇷|韩国|KR|Korea|ICN|SEL'
 OTHER_GROUP = '🌐 其他节点 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=0,timeout=5,policy-regex-filter=^(?!.*(?:剩余流量|距离下次重置|套餐到期|官网|节点版本|客户端很旧))((?!(🇭🇰|HK|Hong|hong|香港|深港|沪港|京港|港|🇹🇼|TW|TWN|Taiwan|Taipei|taiwan|台湾|台灣|台北|台中|新北|彰化|🇯🇵|JP|Japan|japan|Tokyo|tokyo|日本|东京|大阪|🇺🇸|US|USA|America|america|United States|美国|凤凰城|洛杉矶|西雅图|芝加哥|纽约|沪美|美|🇬🇧|英国|UK|London|LHR|🇰🇷|韩国|KR|Korea|ICN|SEL)).)*$'
+HK_RESIDENTIAL_GROUP = '🇭🇰 香港家宽 = url-test,url=http://www.gstatic.com/generate_204,interval=300,tolerance=0,timeout=5,policy-regex-filter=(?=.*(?:🇭🇰|HK|Hong|hong|香港|深港|沪港|京港|港))(?=.*(?:家宽|住宅|resident|Resident|RESIDENT|residential|Residential|RESIDENTIAL|home[ _-]*broadband|Home[ _-]*Broadband|HOME[ _-]*BROADBAND))'
+HK_REGULAR_GROUP = '🇭🇰 香港普通 = url-test,url=http://www.gstatic.com/generate_204,interval=300,tolerance=0,timeout=5,policy-regex-filter=^(?=.*(?:🇭🇰|HK|Hong|hong|香港|深港|沪港|京港|港))(?!.*(?:家宽|住宅|resident|Resident|RESIDENT|residential|Residential|RESIDENTIAL|home[ _-]*broadband|Home[ _-]*Broadband|HOME[ _-]*BROADBAND)).*$'
+HK_FINANCE_GROUP = '💳 香港金融 = fallback,🇭🇰 香港家宽,🇭🇰 香港普通,REJECT,url=http://www.gstatic.com/generate_204,interval=300,timeout=5'
 US_RESIDENTIAL_GROUP = '🇺🇸 美国住宅 = url-test,url=https://chatgpt.com/cdn-cgi/trace,interval=300,tolerance=0,timeout=5,policy-regex-filter=(?=.*(?:🇺🇸|US|USA|America|United States|美国|凤凰城|洛杉矶|西雅图|芝加哥|纽约))(?=.*(?:家宽|住宅|resident|Resident|RESIDENT|residential|Residential|RESIDENTIAL|home[ _-]*broadband|Home[ _-]*Broadband|HOME[ _-]*BROADBAND))'
 UK_RESIDENTIAL_GROUP = '🇬🇧 英国住宅 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=0,timeout=5,policy-regex-filter=(?=.*(?:🇬🇧|英国|UK|London|LHR))(?=.*(?:家宽|住宅|resident|Resident|RESIDENT|residential|Residential|RESIDENTIAL|home[ _-]*broadband|Home[ _-]*Broadband|HOME[ _-]*BROADBAND))'
 US_REGULAR_GROUP = '🇺🇸 美国普通 = url-test,url=https://chatgpt.com/cdn-cgi/trace,interval=300,tolerance=0,timeout=5,policy-regex-filter=^(?=.*(?:🇺🇸|US|USA|America|United States|美国|凤凰城|洛杉矶|西雅图|芝加哥|纽约))(?!.*(?:家宽|住宅|resident|Resident|RESIDENT|residential|Residential|RESIDENTIAL|home[ _-]*broadband|Home[ _-]*Broadband|HOME[ _-]*BROADBAND)).*$'
@@ -76,6 +79,7 @@ DOMAIN-SUFFIX,mira.tm.svc.cloud.microsoft,📮 微软邮箱
 RULE-SET,{FORK_RAW}/Mailcom-US.list,🇺🇸 美国节点
 RULE-SET,{FORK_RAW}/US-Apps.list,💵 美国金融
 RULE-SET,{FORK_RAW}/UK-Finance.list,💷 英国金融
+RULE-SET,{FORK_RAW}/FSM-HK.list,💳 香港金融
 # SoSIM、MyCUniq 与八达通直接使用香港节点，避免为少量域名增加远程规则依赖。
 DOMAIN-SUFFIX,sosimhk.com,🇭🇰 香港节点
 DOMAIN-SUFFIX,cuniq.com,🇭🇰 香港节点
@@ -206,9 +210,9 @@ def main() -> None:
     text = ensure_group_line(text, '📍 WLOC 定位 =', WLOC_GROUP, '🍏 苹果服务 =')
     text = ensure_group_line(text, '💵 美国金融 =', US_FINANCE_GROUP, '📈 券商服务 =')
     text = ensure_group_line(text, '💷 英国金融 =', UK_FINANCE_GROUP, '💵 美国金融 =')
-    text = re.sub(r'(?m)^🇭🇰 香港家宽\s*=.*\n?', '', text, count=1)
-    text = re.sub(r'(?m)^🇭🇰 香港普通\s*=.*\n?', '', text, count=1)
-    text = re.sub(r'(?m)^💳 香港金融\s*=.*\n?', '', text, count=1)
+    text = ensure_group_line(text, '🇭🇰 香港家宽 =', HK_RESIDENTIAL_GROUP, '🇭🇰 香港节点 =')
+    text = ensure_group_line(text, '🇭🇰 香港普通 =', HK_REGULAR_GROUP, '🇭🇰 香港家宽 =')
+    text = ensure_group_line(text, '💳 香港金融 =', HK_FINANCE_GROUP, '📈 券商服务 =')
     text = ensure_group_line(text, '🏠 家宽节点 =', HOME_BROADBAND_GROUP, '🌐 其他节点 =')
     text = ensure_group_line(text, '📚 学术网站 =', ACADEMIC_GROUP, '💷 英国金融 =')
     text = ensure_group_line(text, '🧱 DNS 防泄露 =', DNS_GROUP, '🌐 其他节点 =')
