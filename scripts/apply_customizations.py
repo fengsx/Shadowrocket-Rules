@@ -89,6 +89,7 @@ DOMAIN-SUFFIX,octopuscards.com,🇭🇰 香港节点
 DOMAIN,wloc.qor.com.cn,DIRECT
 DOMAIN-SUFFIX,fengsx.workers.dev,DIRECT
 DOMAIN,gs-loc.apple.com,DIRECT
+DOMAIN-SUFFIX,itunes-apple.com.akadns.net,DIRECT
 DOMAIN,gs-loc-cn.apple.com,DIRECT
 DOMAIN,gsp-ssl.ls.apple.com,DIRECT
 DOMAIN,bluedot.is.autonavi.com,DIRECT
