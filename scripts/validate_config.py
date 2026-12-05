@@ -81,8 +81,8 @@ def main() -> None:
         'httpdns-api.aliyuncs.com,DIRECT',
         'httpdns.volcengineapi.com,DIRECT',
         'BlockHttpDNS.list,🧱 DNS 防泄露',
-        'ApplePush.list,🍎 苹果推送',
-        'Apple.list,🍏 苹果服务',
+        'ApplePush.list,DIRECT',
+        'Apple.list,DIRECT',
         'China.list,🔒 国内服务',
         'GEOIP,CN,🔒 国内服务',
         'FINAL,DIRECT',
@@ -124,7 +124,6 @@ def main() -> None:
         '🏦 香港银行 = select,🇭🇰 香港节点,DIRECT',
         '剩余流量|距离下次重置|套餐到期|官网|节点版本|客户端很旧',
         '🇺🇸 美国节点 = url-test',
-        'Apple-HK.list,🇭🇰 香港节点',
         '🌐 社交媒体 = url-test',
         'Twitter-US.list,🌐 社交媒体',
         'Facebook/Facebook.list,🌐 社交媒体',
@@ -135,17 +134,13 @@ def main() -> None:
     absent=[item for item in expected if item not in text]
     if absent:
         raise RuntimeError(f'缺少预期规则：{absent}')
-    for forbidden in ['# CODEX-BEGIN WLOC', 'Apple WLOC = type=http-response', 'WLOC Settings = type=http-request', 'enable = true']:
+    for forbidden in ['📍 WLOC 定位', 'Apple-HK.list', '# CODEX-BEGIN WLOC', 'Apple WLOC = type=http-response', 'WLOC Settings = type=http-request', 'enable = true']:
         if forbidden in text:
             raise RuntimeError(f'Shadowrocket 主配置仍内嵌 WLOC/MITM 状态：{forbidden}')
     mitm_body = text.split('[MITM]', 1)[1]
     for host in ['gs-loc.apple.com', 'gs-loc-cn.apple.com', 'gsp-ssl.ls.apple.com', 'bluedot.is.autonavi.com']:
         if host in mitm_body:
             raise RuntimeError(f'Shadowrocket 主配置仍内嵌 WLOC MITM 域名：{host}')
-    apple_hk = (ROOT / 'Apple-HK.list').read_text()
-    for item in ['getsupport.apple.com', 'support.apple.com']:
-        if item not in apple_hk:
-            raise RuntimeError(f'Apple-HK.list 缺少域名：{item}')
     twitter_us = (ROOT / 'Twitter-US.list').read_text()
     for item in ['twitter.com', 'x.com', 'twimg.com', 'twimg.com.cdn.cloudflare.net', 'twitter.com.cdn.cloudflare.net', 't.co']:
         if item not in twitter_us:
@@ -231,8 +226,8 @@ def main() -> None:
         raise RuntimeError('缺少 MSN 邮箱直连规则')
     generic_mail_rule = text.index('Mail.list,📧 邮件服务')
     microsoft_rule = text.index('Microsoft.list,Ⓜ️ 微软服务')
-    apple_rule = text.index('Apple.list,🍏 苹果服务')
-    wloc_rule = text.index('DOMAIN,gs-loc.apple.com,📍 WLOC 定位')
+    apple_rule = text.index('Apple.list,DIRECT')
+    wloc_rule = text.index('DOMAIN,gs-loc.apple.com,DIRECT')
     if not httpdns_exception < httpdns_block or not wloc_rule < apple_rule or not max(us_finance_rule, uk_finance_rule) < global_rule or not microsoft_mail_rule < min(generic_mail_rule, microsoft_rule):
         raise RuntimeError('HTTPDNS、WLOC、严格金融或微软邮箱规则顺序错误')
     urls=set()

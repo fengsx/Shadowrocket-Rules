@@ -24,7 +24,6 @@ UK_REGULAR_GROUP = '🇬🇧 英国普通 = url-test,url=http://www.gstatic.com/
 AI_GROUP = '🤖 AI 服务 = fallback,🇺🇸 美国住宅,🇺🇸 美国普通,REJECT,url=https://chatgpt.com/cdn-cgi/trace,interval=300,timeout=5'
 US_FINANCE_GROUP = '💵 美国金融 = fallback,🇺🇸 美国住宅,🇺🇸 美国普通,REJECT,url=http://www.gstatic.com/generate_204,interval=300,timeout=5'
 UK_FINANCE_GROUP = '💷 英国金融 = fallback,🇬🇧 英国普通,REJECT,url=http://www.gstatic.com/generate_204,interval=300,timeout=5'
-WLOC_GROUP = '📍 WLOC 定位 = select,DIRECT,🚀 节点选择,PROXY,REJECT,policy-select-name=DIRECT'
 DNS_GROUP = '🧱 DNS 防泄露 = select,REJECT,🚀 节点选择,DIRECT,policy-select-name=REJECT'
 HOME_BROADBAND_GROUP = '🏠 家宽节点 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=80,timeout=5,policy-regex-filter=家宽|住宅|resident|Resident|RESIDENT|residential|Residential|RESIDENTIAL|home[ _-]*broadband|Home[ _-]*Broadband|HOME[ _-]*BROADBAND'
 ACADEMIC_GROUP = '📚 学术网站 = select,🏠 家宽节点,🇭🇰 香港节点,🇺🇸 美国住宅,🇯🇵 日本节点,🇰🇷 韩国节点,DIRECT,REJECT,policy-select-name=🏠 家宽节点'
@@ -89,15 +88,13 @@ DOMAIN-SUFFIX,octopus.com.hk,🇭🇰 香港节点
 DOMAIN-SUFFIX,octopuscards.com,🇭🇰 香港节点
 DOMAIN,wloc.qor.com.cn,DIRECT
 DOMAIN-SUFFIX,fengsx.workers.dev,DIRECT
-# WLOC 请求必须进入 WLOC 策略组，避免完整配置更新后策略组存在但从未命中。
-DOMAIN,gs-loc.apple.com,📍 WLOC 定位
-DOMAIN,gs-loc-cn.apple.com,📍 WLOC 定位
-DOMAIN,gsp-ssl.ls.apple.com,📍 WLOC 定位
-DOMAIN,bluedot.is.autonavi.com,📍 WLOC 定位
-DOMAIN,bluedot.is.autonavi.com.gds.alibabadns.com,📍 WLOC 定位
+DOMAIN,gs-loc.apple.com,DIRECT
+DOMAIN,gs-loc-cn.apple.com,DIRECT
+DOMAIN,gsp-ssl.ls.apple.com,DIRECT
+DOMAIN,bluedot.is.autonavi.com,DIRECT
+DOMAIN,bluedot.is.autonavi.com.gds.alibabadns.com,DIRECT
 
-# Apple 支持与 Twitter / X 使用独立远程规则集；更新域名时不替换完整配置。
-RULE-SET,{FORK_RAW}/Apple-HK.list,🇭🇰 香港节点
+# Twitter / X 使用独立远程规则集；更新域名时不替换完整配置。
 RULE-SET,{FORK_RAW}/Twitter-US.list,🌐 社交媒体
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Facebook/Facebook.list,🌐 社交媒体
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Instagram/Instagram.list,🌐 社交媒体
@@ -209,7 +206,8 @@ def main() -> None:
     text = ensure_group_line(text, '🇬🇧 英国住宅 =', UK_RESIDENTIAL_GROUP, '🇬🇧 英国节点 =')
     text = ensure_group_line(text, '🇺🇸 美国普通 =', US_REGULAR_GROUP, '🇺🇸 美国住宅 =')
     text = ensure_group_line(text, '🇬🇧 英国普通 =', UK_REGULAR_GROUP, '🇬🇧 英国住宅 =')
-    text = ensure_group_line(text, '📍 WLOC 定位 =', WLOC_GROUP, '🍏 苹果服务 =')
+    text = re.sub(r'(?m)^(?:📍 WLOC 定位|🍏 苹果服务|🍎 苹果推送)\s*=.*\n?', '', text)
+    text = re.sub(r',(?:🍏 苹果服务|🍎 苹果推送)$', ',DIRECT', text, flags=re.MULTILINE)
     text = ensure_group_line(text, '💵 美国金融 =', US_FINANCE_GROUP, '📈 券商服务 =')
     text = ensure_group_line(text, '💷 英国金融 =', UK_FINANCE_GROUP, '💵 美国金融 =')
     text = ensure_group_line(text, '🇭🇰 香港家宽 =', HK_RESIDENTIAL_GROUP, '🇭🇰 香港节点 =')

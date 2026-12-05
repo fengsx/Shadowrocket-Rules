@@ -219,24 +219,6 @@ proxy-groups:
       - "DIRECT"
       - "🚀 节点选择"
       - "REJECT"
-  - name: "🍏 苹果服务"
-    type: select
-    proxies:
-      - "DIRECT"
-      - "🚀 节点选择"
-      - "REJECT"
-  - name: "📍 WLOC 定位"
-    type: select
-    proxies:
-      - "DIRECT"
-      - "🚀 节点选择"
-      - "REJECT"
-  - name: "🍎 苹果推送"
-    type: select
-    proxies:
-      - "🚀 节点选择"
-      - "DIRECT"
-      - "REJECT"
   - name: "📲 电报消息"
     type: select
     proxies:
@@ -358,13 +340,6 @@ rule-providers:
     format: text
     url: "https://cdn.jsdmirror.com/gh/fengsx/Shadowrocket-Rules@main/FSM-HK.list"
     path: ./rule_provider/fengsx/fengsx_fsm_hk.list
-    interval: 86400
-  fengsx_apple_hk:
-    type: http
-    behavior: classical
-    format: text
-    url: "https://cdn.jsdmirror.com/gh/fengsx/Shadowrocket-Rules@main/Apple-HK.list"
-    path: ./rule_provider/fengsx/fengsx_apple_hk.list
     interval: 86400
   fengsx_twitter_us:
     type: http
@@ -587,12 +562,11 @@ rules:
   - DOMAIN-SUFFIX,octopuscards.com,🇭🇰 香港节点
   - DOMAIN,wloc.qor.com.cn,DIRECT
   - DOMAIN-SUFFIX,fengsx.workers.dev,DIRECT
-  - DOMAIN,gs-loc.apple.com,📍 WLOC 定位
-  - DOMAIN,gs-loc-cn.apple.com,📍 WLOC 定位
-  - DOMAIN,gsp-ssl.ls.apple.com,📍 WLOC 定位
-  - DOMAIN,bluedot.is.autonavi.com,📍 WLOC 定位
-  - DOMAIN,bluedot.is.autonavi.com.gds.alibabadns.com,📍 WLOC 定位
-  - RULE-SET,fengsx_apple_hk,🇭🇰 香港节点
+  - DOMAIN,gs-loc.apple.com,DIRECT
+  - DOMAIN,gs-loc-cn.apple.com,DIRECT
+  - DOMAIN,gsp-ssl.ls.apple.com,DIRECT
+  - DOMAIN,bluedot.is.autonavi.com,DIRECT
+  - DOMAIN,bluedot.is.autonavi.com.gds.alibabadns.com,DIRECT
   - RULE-SET,fengsx_twitter_us,🌐 社交媒体
   - RULE-SET,fengsx_facebook,🌐 社交媒体
   - RULE-SET,fengsx_instagram,🌐 社交媒体
@@ -641,7 +615,7 @@ rules:
   - DOMAIN-SUFFIX,deepseek.com,🔒 国内服务
   - DOMAIN-SUFFIX,deepseeksvc.com,🔒 国内服务
   - DOMAIN-SUFFIX,xet.tech,🔒 国内服务
-  - AND,((NETWORK,TCP),(DST-PORT,5223)),🍎 苹果推送
+  - AND,((NETWORK,TCP),(DST-PORT,5223)),DIRECT
   - IP-CIDR,208.54.0.0/16,🇺🇸 美国节点,no-resolve
   - RULE-SET,fengsx_mail,📧 邮件服务
   - DOMAIN,translate.googleapis.com,📹 油管视频
@@ -659,9 +633,9 @@ rules:
   - RULE-SET,fengsx_hsbc_hk,🏦 汇丰香港
   - RULE-SET,fengsx_hk_banks_direct,🏦 香港银行
   - RULE-SET,fengsx_hk_broker,📈 券商服务
-  - RULE-SET,fengsx_apple_push,🍎 苹果推送
-  - RULE-SET,fengsx_apple,🍏 苹果服务
-  - RULE-SET,fengsx_apple_domain,🍏 苹果服务
+  - RULE-SET,fengsx_apple_push,DIRECT
+  - RULE-SET,fengsx_apple,DIRECT
+  - RULE-SET,fengsx_apple_domain,DIRECT
   - RULE-SET,fengsx_china,🔒 国内服务
   - RULE-SET,fengsx_china_domain,🔒 国内服务
   - RULE-SET,fengsx_global,🌍 非中国
