@@ -77,6 +77,8 @@ DOMAIN-SUFFIX,msn.com,📮 微软邮箱
 DOMAIN,login.live.com,📮 微软邮箱
 DOMAIN-SUFFIX,mira.tm.svc.cloud.microsoft,📮 微软邮箱
 RULE-SET,{FORK_RAW}/Mailcom-US.list,🇺🇸 美国节点
+DOMAIN-SUFFIX,myequifax.com,🇺🇸 美国节点
+DOMAIN-SUFFIX,rakuten.com,🇺🇸 美国节点
 RULE-SET,{FORK_RAW}/US-Apps.list,💵 美国金融
 RULE-SET,{FORK_RAW}/UK-Finance.list,💷 英国金融
 RULE-SET,{FORK_RAW}/FSM-HK.list,💳 香港金融
