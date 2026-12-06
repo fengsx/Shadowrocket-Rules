@@ -568,7 +568,7 @@ rules:
   - DOMAIN,gsp-ssl.ls.apple.com,DIRECT
   - DOMAIN,bluedot.is.autonavi.com,DIRECT
   - DOMAIN,bluedot.is.autonavi.com.gds.alibabadns.com,DIRECT
-  - RULE-SET,fengsx_twitter_us,🌐 社交媒体
+  - RULE-SET,fengsx_twitter_us,🇺🇸 美国住宅
   - RULE-SET,fengsx_facebook,🌐 社交媒体
   - RULE-SET,fengsx_instagram,🌐 社交媒体
   - RULE-SET,fengsx_threads,🌐 社交媒体

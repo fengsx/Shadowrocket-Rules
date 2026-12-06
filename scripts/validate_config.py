@@ -125,7 +125,7 @@ def main() -> None:
         '剩余流量|距离下次重置|套餐到期|官网|节点版本|客户端很旧',
         '🇺🇸 美国节点 = url-test',
         '🌐 社交媒体 = url-test',
-        'Twitter-US.list,🌐 社交媒体',
+        'Twitter-US.list,🇺🇸 美国住宅',
         'Facebook/Facebook.list,🌐 社交媒体',
         'Instagram/Instagram.list,🌐 社交媒体',
         'Threads/Threads.list,🌐 社交媒体',

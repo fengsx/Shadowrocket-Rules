@@ -96,7 +96,7 @@ DOMAIN,bluedot.is.autonavi.com,DIRECT
 DOMAIN,bluedot.is.autonavi.com.gds.alibabadns.com,DIRECT
 
 # Twitter / X 使用独立远程规则集；更新域名时不替换完整配置。
-RULE-SET,{FORK_RAW}/Twitter-US.list,🌐 社交媒体
+RULE-SET,{FORK_RAW}/Twitter-US.list,🇺🇸 美国住宅
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Facebook/Facebook.list,🌐 社交媒体
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Instagram/Instagram.list,🌐 社交媒体
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Threads/Threads.list,🌐 社交媒体

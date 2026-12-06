@@ -805,7 +805,7 @@
       "kind": "rule_set",
       "noResolve": false,
       "position": 440,
-      "target": "🌐 社交媒体",
+      "target": "🇺🇸 美国住宅",
       "value": "https://raw.githubusercontent.com/fengsx/Shadowrocket-Rules/refs/heads/main/Twitter-US.list"
     },
     {
@@ -1397,6 +1397,6 @@
   "source": {
     "path": "Shadowrocket.conf",
     "repository": "fengsx/Shadowrocket-Rules",
-    "sha256": "9e2a2da2b454c59fcf9163f2a476efbdeaeca837df605fcb6073eaae9f4cc982"
+    "sha256": "9bcdc9a58836952d416470f5218bef952e6880a39092e0338a8969d2a374fe8f"
   }
 }
