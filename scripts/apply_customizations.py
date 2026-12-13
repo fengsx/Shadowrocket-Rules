@@ -28,7 +28,7 @@ DNS_GROUP = '🧱 DNS 防泄露 = select,REJECT,🚀 节点选择,DIRECT,policy-
 HOME_BROADBAND_GROUP = '🏠 家宽节点 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=80,timeout=5,policy-regex-filter=家宽|住宅|resident|Resident|RESIDENT|residential|Residential|RESIDENTIAL|home[ _-]*broadband|Home[ _-]*Broadband|HOME[ _-]*BROADBAND'
 ACADEMIC_GROUP = '📚 学术网站 = select,🏠 家宽节点,🇭🇰 香港节点,🇺🇸 美国住宅,🇯🇵 日本节点,🇰🇷 韩国节点,DIRECT,REJECT,policy-select-name=🏠 家宽节点'
 GOOGLE_GROUP = '🔍 谷歌服务 = select,🇺🇸 美国节点,REJECT,policy-select-name=🇺🇸 美国节点'
-SOCIAL_MEDIA_GROUP = '🌐 社交媒体 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=300,timeout=5,policy-regex-filter=(?:🇺🇸|US|USA|America|United States|美国|凤凰城|洛杉矶|西雅图|芝加哥|纽约)'
+SOCIAL_MEDIA_GROUP = '🌐 社交媒体 = fallback,🇺🇸 美国节点,PROXY,url=http://www.gstatic.com/generate_204,interval=300,timeout=5'
 MAIL_GROUP = '📧 邮件服务 = url-test,🇯🇵 日本节点,🇭🇰 香港节点,🇺🇸 美国节点,🇬🇧 英国节点,🇰🇷 韩国节点,🌐 其他节点,url=http://www.gstatic.com/generate_204,interval=300,tolerance=50,timeout=5'
 MICROSOFT_GROUP = 'Ⓜ️ 微软服务 = select,🚀 节点选择,PROXY,DIRECT,REJECT'
 MICROSOFT_MAIL_GROUP = '📮 微软邮箱 = select,DIRECT,🚀 节点选择,PROXY,REJECT,policy-select-name=DIRECT'
@@ -45,6 +45,9 @@ GENERAL_SETTINGS = {
     'block-quic': 'all-proxy',
 }
 PERSONAL_BLOCK = f'''# CODEX-BEGIN PERSONAL POLICIES
+DOMAIN-KEYWORD,apple.com,DIRECT
+DOMAIN-SUFFIX,one.wirexapp.com,💳 香港金融
+DOMAIN-SUFFIX,wirex.one,💳 香港金融
 # Qoder / QoderWork 官方站、API、更新下载与工作区域名全部直连。
 DOMAIN-SUFFIX,qoder.com,DIRECT
 DOMAIN-SUFFIX,qoder.cn,DIRECT
@@ -88,15 +91,11 @@ DOMAIN-SUFFIX,octopus.com.hk,🇭🇰 香港节点
 DOMAIN-SUFFIX,octopuscards.com,🇭🇰 香港节点
 DOMAIN,wloc.qor.com.cn,DIRECT
 DOMAIN-SUFFIX,fengsx.workers.dev,DIRECT
-DOMAIN,gs-loc.apple.com,DIRECT
-DOMAIN-SUFFIX,itunes-apple.com.akadns.net,DIRECT
-DOMAIN,gs-loc-cn.apple.com,DIRECT
-DOMAIN,gsp-ssl.ls.apple.com,DIRECT
 DOMAIN,bluedot.is.autonavi.com,DIRECT
 DOMAIN,bluedot.is.autonavi.com.gds.alibabadns.com,DIRECT
 
 # Twitter / X 使用独立远程规则集；更新域名时不替换完整配置。
-RULE-SET,{FORK_RAW}/Twitter-US.list,🇺🇸 美国住宅
+RULE-SET,{FORK_RAW}/Twitter-US.list,🌐 社交媒体
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Facebook/Facebook.list,🌐 社交媒体
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Instagram/Instagram.list,🌐 社交媒体
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Threads/Threads.list,🌐 社交媒体
@@ -228,6 +227,7 @@ def main() -> None:
     text = re.sub(r'(?m)^FINAL,.*$', 'FINAL,DIRECT', text, count=1)
     # FINAL 已直接指定 DIRECT，不再保留容易误选为代理的旧兜底策略组。
     text = re.sub(r'(?m)^🐟 漏网之鱼\s*=.*\n?', '', text, count=1)
+    text = re.sub(r'(?m)^RULE-SET,[^,\n]*/ApplePush[.]list,DIRECT\n?', '', text)
     text = normalize_auto_test_groups(text)
     text = re.sub(r'(?m)^RULE-SET,https://raw\.githubusercontent\.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/BlockHttpDNS/BlockHttpDNS\.list,.*\n?', '', text)
     text = replace_managed(text, '# CODEX-BEGIN PERSONAL POLICIES', '# CODEX-END PERSONAL POLICIES', PERSONAL_BLOCK, '[Rule]\n')

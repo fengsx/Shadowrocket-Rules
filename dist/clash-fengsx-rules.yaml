@@ -190,13 +190,12 @@ proxy-groups:
       - "🇺🇸 美国节点"
       - "REJECT"
   - name: "🌐 社交媒体"
-    type: url-test
-    include-all: true
-    exclude-filter: "剩余流量|距离下次重置|套餐到期|官网|节点版本|客户端很旧"
-    filter: "(?:🇺🇸|US|USA|America|United States|美国|凤凰城|洛杉矶|西雅图|芝加哥|纽约)"
+    type: fallback
+    proxies:
+      - "🇺🇸 美国节点"
+      - "🚀 节点选择"
     url: "http://www.gstatic.com/generate_204"
-    interval: 600
-    tolerance: 300
+    interval: 300
     lazy: true
   - name: "Ⓜ️ 微软服务"
     type: select
@@ -469,13 +468,6 @@ rule-providers:
     url: "https://cdn.jsdmirror.com/gh/fengsx/Shadowrocket-Rules@main/HK_Broker.list"
     path: ./rule_provider/fengsx/fengsx_hk_broker.list
     interval: 86400
-  fengsx_apple_push:
-    type: http
-    behavior: classical
-    format: text
-    url: "https://cdn.jsdmirror.com/gh/fengsx/Shadowrocket-Rules@main/ApplePush.list"
-    path: ./rule_provider/fengsx/fengsx_apple_push.list
-    interval: 86400
   fengsx_apple:
     type: http
     behavior: classical
@@ -519,6 +511,9 @@ rule-providers:
     path: ./rule_provider/fengsx/fengsx_global_domain.list
     interval: 86400
 rules:
+  - DOMAIN-KEYWORD,apple.com,DIRECT
+  - DOMAIN-SUFFIX,one.wirexapp.com,💳 香港金融
+  - DOMAIN-SUFFIX,wirex.one,💳 香港金融
   - DOMAIN-SUFFIX,qoder.com,DIRECT
   - DOMAIN-SUFFIX,qoder.cn,DIRECT
   - DOMAIN-SUFFIX,qoder.com.cn,DIRECT
@@ -556,13 +551,9 @@ rules:
   - DOMAIN-SUFFIX,octopuscards.com,🇭🇰 香港节点
   - DOMAIN,wloc.qor.com.cn,DIRECT
   - DOMAIN-SUFFIX,fengsx.workers.dev,DIRECT
-  - DOMAIN,gs-loc.apple.com,DIRECT
-  - DOMAIN-SUFFIX,itunes-apple.com.akadns.net,DIRECT
-  - DOMAIN,gs-loc-cn.apple.com,DIRECT
-  - DOMAIN,gsp-ssl.ls.apple.com,DIRECT
   - DOMAIN,bluedot.is.autonavi.com,DIRECT
   - DOMAIN,bluedot.is.autonavi.com.gds.alibabadns.com,DIRECT
-  - RULE-SET,fengsx_twitter_us,🇺🇸 美国住宅
+  - RULE-SET,fengsx_twitter_us,🌐 社交媒体
   - RULE-SET,fengsx_facebook,🌐 社交媒体
   - RULE-SET,fengsx_instagram,🌐 社交媒体
   - RULE-SET,fengsx_threads,🌐 社交媒体
@@ -628,7 +619,6 @@ rules:
   - RULE-SET,fengsx_hsbc_hk,🏦 汇丰香港
   - RULE-SET,fengsx_hk_banks_direct,🏦 香港银行
   - RULE-SET,fengsx_hk_broker,📈 券商服务
-  - RULE-SET,fengsx_apple_push,DIRECT
   - RULE-SET,fengsx_apple,DIRECT
   - RULE-SET,fengsx_apple_domain,DIRECT
   - RULE-SET,fengsx_china,🔒 国内服务

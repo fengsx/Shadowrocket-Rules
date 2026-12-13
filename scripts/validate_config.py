@@ -81,7 +81,7 @@ def main() -> None:
         'httpdns-api.aliyuncs.com,DIRECT',
         'httpdns.volcengineapi.com,DIRECT',
         'BlockHttpDNS.list,🧱 DNS 防泄露',
-        'ApplePush.list,DIRECT',
+        'DOMAIN-KEYWORD,apple.com,DIRECT',
         'Apple.list,DIRECT',
         'China.list,🔒 国内服务',
         'GEOIP,CN,🔒 国内服务',
@@ -124,8 +124,8 @@ def main() -> None:
         '🏦 香港银行 = select,🇭🇰 香港节点,DIRECT',
         '剩余流量|距离下次重置|套餐到期|官网|节点版本|客户端很旧',
         '🇺🇸 美国节点 = url-test',
-        '🌐 社交媒体 = url-test',
-        'Twitter-US.list,🇺🇸 美国住宅',
+        '🌐 社交媒体 = fallback,🇺🇸 美国节点,PROXY',
+        'Twitter-US.list,🌐 社交媒体',
         'Facebook/Facebook.list,🌐 社交媒体',
         'Instagram/Instagram.list,🌐 社交媒体',
         'Threads/Threads.list,🌐 社交媒体',
@@ -227,8 +227,8 @@ def main() -> None:
     generic_mail_rule = text.index('Mail.list,📧 邮件服务')
     microsoft_rule = text.index('Microsoft.list,Ⓜ️ 微软服务')
     apple_rule = text.index('Apple.list,DIRECT')
-    wloc_rule = text.index('DOMAIN,gs-loc.apple.com,DIRECT')
-    if not httpdns_exception < httpdns_block or not wloc_rule < apple_rule or not max(us_finance_rule, uk_finance_rule) < global_rule or not microsoft_mail_rule < min(generic_mail_rule, microsoft_rule):
+    wloc_rule = text.index('DOMAIN-KEYWORD,apple.com,DIRECT')
+    if not httpdns_exception < httpdns_block or not wloc_rule < min(apple_rule, microsoft_rule) or not max(us_finance_rule, uk_finance_rule) < global_rule or not microsoft_mail_rule < min(generic_mail_rule, microsoft_rule):
         raise RuntimeError('HTTPDNS、WLOC、严格金融或微软邮箱规则顺序错误')
     urls=set()
     for _,line in sections['Rule']:
