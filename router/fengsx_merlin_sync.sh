@@ -176,6 +176,24 @@ patch_dns_compatibility() {
     log '已设置规则下载域名的直连 DNS 引导'
 }
 
+configure_direct_dns() {
+    direct_dns_changed=0
+    current=$(dbus get merlinclash_set_yamlsel_start)
+    case "$current" in MCU_*) ;; *) return 0 ;; esac
+    active=/koolshare/merlinclash/yaml_use/$current.yaml
+    dns_file=/koolshare/merlinclash/yaml_dns/redirhost.yaml
+    [ -f "$active" ] && [ -f "$dns_file" ] || return 0
+    [ "$("$YQ" eval '.dns.enhanced-mode' "$active")" = redir-host ] || return 0
+    matches='.dns.direct-nameserver == ["223.5.5.5", "223.6.6.6"] and .dns.direct-nameserver-follow-policy == false'
+    if [ "$("$YQ" eval "$matches" "$dns_file")" != true ]; then
+        # 仅修改直连出口的解析，保留网站代理和节点的 DNS 设置。
+        "$YQ" eval -i '.dns.direct-nameserver = ["223.5.5.5", "223.6.6.6"] | .dns.direct-nameserver-follow-policy = false' "$dns_file" || return 1
+    fi
+    if [ "$("$YQ" eval "$matches" "$active")" != true ]; then
+        direct_dns_changed=1
+    fi
+}
+
 ensure_lan_dns_hijack() {
     if ! iptables -t nat -C PREROUTING -i br0 -p tcp --dport 53 -j REDIRECT --to-ports 53 >/dev/null 2>&1; then
         iptables -t nat -I PREROUTING 1 -i br0 -p tcp --dport 53 -j REDIRECT --to-ports 53
@@ -317,9 +335,9 @@ rebuild_active_custom_config() {
     else
         materialize_miki_provider || return 1
         patch_dynamic_finance_groups
-        if [ "$finance_changed" = 1 ]; then
+        if [ "$finance_changed" = 1 ] || [ "$direct_dns_changed" = 1 ]; then
             /bin/sh /koolshare/scripts/clash_config.sh restart restart >/dev/null 2>&1 || return 1
-            log '英国金融节点候选已变化，已重载当前配置'
+            log '英国金融候选或直连 DNS 已变化，已重载当前配置'
             return 0
         fi
         config=/koolshare/merlinclash/yaml_use/$current.yaml
@@ -354,6 +372,7 @@ main() {
     ensure_endpoint_file
     install_template
     patch_dns_compatibility
+    configure_direct_dns || exit 1
     ensure_lan_dns_hijack
     ensure_firewall_hook
     patch_web
