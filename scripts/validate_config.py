@@ -117,7 +117,7 @@ def main() -> None:
         '🇬🇧 英国住宅 = url-test',
         '🇺🇸 美国普通 = url-test',
         '🇬🇧 英国普通 = url-test',
-        '💷 英国金融 = fallback,🇬🇧 英国普通,REJECT',
+        '💷 英国金融 = fallback,🇬🇧 英国住宅,🇬🇧 英国普通,REJECT',
         'Ⓜ️ 微软服务 = select,🚀 节点选择,PROXY,DIRECT,REJECT',
         '📮 微软邮箱 = select,DIRECT,🚀 节点选择,PROXY,REJECT,policy-select-name=DIRECT',
         '🏦 汇丰香港 = select,🇭🇰 香港节点,DIRECT',

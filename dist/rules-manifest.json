@@ -400,6 +400,7 @@
       },
       "name": "💷 英国金融",
       "options": [
+        "🇬🇧 英国住宅",
         "🇬🇧 英国普通",
         "REJECT"
       ],
@@ -1382,6 +1383,6 @@
   "source": {
     "path": "Shadowrocket.conf",
     "repository": "fengsx/Shadowrocket-Rules",
-    "sha256": "bc07a4bd3708116b1aefd8e0f7f9088438e23b2bc6b7476d6de30c47f4071496"
+    "sha256": "67900c45dc1fc7281178a24a63940761cfbb66b46a3618eb18ad850d33f023b5"
   }
 }
