@@ -13,7 +13,7 @@ proxy-groups:
     type: select
     proxies:
       - "🤖 AI 服务"
-      - "💵 美国金融"
+      - "🇺🇸 美国住宅"
       - "🚀 节点选择"
       - "DIRECT"
   - name: "🚀 节点选择"
@@ -148,15 +148,6 @@ proxy-groups:
     interval: 300
     tolerance: 50
     lazy: true
-  - name: "🏠 家宽节点"
-    type: url-test
-    include-all: true
-    exclude-filter: "剩余流量|距离下次重置|套餐到期|官网|节点版本|客户端很旧"
-    filter: "家宽|住宅|resident|Resident|RESIDENT|residential|Residential|RESIDENTIAL|home[ _-]*broadband|Home[ _-]*Broadband|HOME[ _-]*BROADBAND"
-    url: "http://www.gstatic.com/generate_204"
-    interval: 300
-    tolerance: 50
-    lazy: true
   - name: "🧱 DNS 防泄露"
     type: select
     proxies:
@@ -251,39 +242,11 @@ proxy-groups:
       - "DIRECT"
       - "🚀 节点选择"
       - "REJECT"
-  - name: "💳 香港金融"
-    type: fallback
-    proxies:
-      - "🇭🇰 香港家宽"
-      - "🇭🇰 香港普通"
-      - "REJECT"
-    url: "http://www.gstatic.com/generate_204"
-    interval: 300
-    lazy: true
-  - name: "💵 美国金融"
-    type: fallback
-    proxies:
-      - "🇺🇸 美国住宅"
-      - "🇺🇸 美国普通"
-      - "REJECT"
-    url: "http://www.gstatic.com/generate_204"
-    interval: 300
-    lazy: true
-  - name: "💷 英国金融"
-    type: fallback
-    proxies:
-      - "🇬🇧 英国住宅"
-      - "🇬🇧 英国普通"
-      - "REJECT"
-    url: "http://www.gstatic.com/generate_204"
-    interval: 300
-    lazy: true
   - name: "📚 学术网站"
     type: select
     proxies:
-      - "🏠 家宽节点"
-      - "🇭🇰 香港节点"
       - "🇺🇸 美国住宅"
+      - "🇭🇰 香港节点"
       - "🇯🇵 日本节点"
       - "🇰🇷 韩国节点"
       - "DIRECT"
@@ -519,8 +482,10 @@ rule-providers:
 rules:
   - RULE-SET,FENGSX-NodeEndpoints,DIRECT
   - DOMAIN-KEYWORD,apple.com,DIRECT
-  - DOMAIN-SUFFIX,one.wirexapp.com,💳 香港金融
-  - DOMAIN-SUFFIX,wirex.one,💳 香港金融
+  - DOMAIN,mail.google.com,📧 邮件服务
+  - DOMAIN,gemini.google.com,🔍 谷歌服务
+  - DOMAIN-SUFFIX,one.wirexapp.com,🇭🇰 香港家宽
+  - DOMAIN-SUFFIX,wirex.one,🇭🇰 香港家宽
   - DOMAIN-SUFFIX,qoder.com,DIRECT
   - DOMAIN-SUFFIX,qoder.cn,DIRECT
   - DOMAIN-SUFFIX,qoder.com.cn,DIRECT
@@ -549,17 +514,13 @@ rules:
   - RULE-SET,fengsx_mailcom_us,🇺🇸 美国节点
   - DOMAIN-SUFFIX,myequifax.com,🇺🇸 美国节点
   - DOMAIN-SUFFIX,rakuten.com,🇺🇸 美国节点
-  - RULE-SET,fengsx_us_apps,💵 美国金融
-  - RULE-SET,fengsx_uk_finance,💷 英国金融
-  - RULE-SET,fengsx_fsm_hk,💳 香港金融
+  - RULE-SET,fengsx_us_apps,🇺🇸 美国住宅
+  - RULE-SET,fengsx_uk_finance,🇬🇧 英国住宅
+  - RULE-SET,fengsx_fsm_hk,🇭🇰 香港家宽
   - DOMAIN-SUFFIX,sosimhk.com,🇭🇰 香港节点
   - DOMAIN-SUFFIX,cuniq.com,🇭🇰 香港节点
   - DOMAIN-SUFFIX,octopus.com.hk,🇭🇰 香港节点
   - DOMAIN-SUFFIX,octopuscards.com,🇭🇰 香港节点
-  - DOMAIN,wloc.qor.com.cn,DIRECT
-  - DOMAIN-SUFFIX,fengsx.workers.dev,DIRECT
-  - DOMAIN,bluedot.is.autonavi.com,DIRECT
-  - DOMAIN,bluedot.is.autonavi.com.gds.alibabadns.com,DIRECT
   - RULE-SET,fengsx_twitter_us,🌐 社交媒体
   - RULE-SET,fengsx_facebook,🌐 社交媒体
   - RULE-SET,fengsx_instagram,🌐 社交媒体

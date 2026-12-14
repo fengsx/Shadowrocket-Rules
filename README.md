@@ -100,13 +100,10 @@ MIT
 本 fork 在上游完整规则基础上增加：
 
 - 美国策略：Amazon、eBay、Oracle、Equifax、Google.com、Majority、Talkatone、Capital One、Red Pocket、Revolut。
-- 英国金融策略：Krak、Kraken、Lloyds、Zopa、Monzo、Freetrade、Tide、Trading 212、Plum、iFAST GB，默认使用英国节点。
+- 英国金融策略：Krak、Kraken、Lloyds、Zopa、Monzo、Freetrade、Tide、Trading 212、Plum、iFAST GB，默认使用英国住宅。
 - 英国、韩国节点策略组，便于不同设备独立选择默认出口。
-- WLOC 分流策略组及私有控制入口；WLOC 脚本和 MITM 主机列表由 `fengsx/wloc` 独立模块维护。
 - DNS 覆写使用 Cloudflare / Google DoH 经代理并行查询；代理 DNS 失败时回退直连的加密 Cloudflare DoH；国内直连域名继续使用系统 DNS。
-- 所有仓库内规则引用和 update-url 均指向本 fork。
+- 仓库内规则使用本 fork 的地址。
 
-WLOC 模块：`https://raw.githubusercontent.com/fengsx/wloc/refs/heads/main/modules/wloc.module`。该模块只维护 WLOC 脚本和 MITM 域名，不保存 CA。更新或切换完整 `Shadowrocket.conf` 后，如果 HTTPS 解密证书关联被重置，需要为当前配置重新生成、安装并完全信任 CA。详见 [WLOC 使用说明](https://github.com/fengsx/wloc#使用方法)。
-
-日常域名调整通过远程 `.list` 自动更新，不需要重新导入完整 `Shadowrocket.conf`。只有策略组或 DNS 结构变化时才更新主配置。iOS 27 正式版存在系统级 MITM 限制，详见 WLOC 使用说明。
+日常域名调整通过远程 `.list` 自动更新，不需要重新导入完整 `Shadowrocket.conf`。只有策略组或 DNS 结构变化时才更新主配置。
 <!-- CODEX-END CUSTOMIZATION -->

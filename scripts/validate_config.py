@@ -44,7 +44,7 @@ def main() -> None:
     if '<<<<<<<' in text or '>>>>>>>' in text:
         raise RuntimeError('配置中残留 Git 冲突标记')
     if re.search(r'(?m)^update-url\s*=', text):
-        raise RuntimeError('Shadowrocket 主配置不应包含 update-url，以免重置 WLOC/MITM/CA 状态')
+        raise RuntimeError('Shadowrocket 主配置不应包含 update-url，以免重置 MITM/CA 状态')
     if 'sub.qor.com.cn' in text:
         raise RuntimeError('配置仍依赖已废弃的 sub.qor.com.cn')
     if 'cdn.jsdmirror.com/gh/fengsx/Shadowrocket-Rules@main' in text:
@@ -88,9 +88,9 @@ def main() -> None:
         'FINAL,DIRECT',
         'DOMAIN-SUFFIX,getapril.com,🇺🇸 美国节点',
         'Mailcom-US.list,🇺🇸 美国节点',
-        'US-Apps.list,💵 美国金融',
-        'FSM-HK.list,💳 香港金融',
-        'UK-Finance.list,💷 英国金融',
+        'US-Apps.list,🇺🇸 美国住宅',
+        'FSM-HK.list,🇭🇰 香港家宽',
+        'UK-Finance.list,🇬🇧 英国住宅',
         'DOMAIN-SUFFIX,qoder.com,DIRECT',
         'DOMAIN-SUFFIX,qoder.cn,DIRECT',
         'DOMAIN-SUFFIX,qoder.com.cn,DIRECT',
@@ -108,16 +108,12 @@ def main() -> None:
         'DOMAIN-SUFFIX,ethenapay.co,🇭🇰 香港节点',
         'DOMAIN,pay.ethena.fi,🇭🇰 香港节点',
         'DOMAIN-SUFFIX,worldfirst.com.cn,🔒 国内服务',
-        '🏠 家宽节点 = url-test',
-        '📚 学术网站 = select,🏠 家宽节点',
+        '📚 学术网站 = select,🇺🇸 美国住宅,🇭🇰 香港节点,🇯🇵 日本节点,🇰🇷 韩国节点,DIRECT,REJECT,policy-select-name=🇺🇸 美国住宅',
         '🤖 AI 服务 = fallback,🇺🇸 美国住宅,🇺🇸 美国普通,REJECT',
-        '💵 美国金融 = fallback,🇺🇸 美国住宅,🇺🇸 美国普通,REJECT',
-        '💳 香港金融 = fallback,🇭🇰 香港家宽,🇭🇰 香港普通,REJECT',
         '🇺🇸 美国住宅 = url-test',
         '🇬🇧 英国住宅 = url-test',
         '🇺🇸 美国普通 = url-test',
         '🇬🇧 英国普通 = url-test',
-        '💷 英国金融 = fallback,🇬🇧 英国住宅,🇬🇧 英国普通,REJECT',
         'Ⓜ️ 微软服务 = select,🚀 节点选择,PROXY,DIRECT,REJECT',
         '📮 微软邮箱 = select,DIRECT,🚀 节点选择,PROXY,REJECT,policy-select-name=DIRECT',
         '🏦 汇丰香港 = select,🇭🇰 香港节点,DIRECT',
@@ -134,13 +130,9 @@ def main() -> None:
     absent=[item for item in expected if item not in text]
     if absent:
         raise RuntimeError(f'缺少预期规则：{absent}')
-    for forbidden in ['📍 WLOC 定位', 'Apple-HK.list', '# CODEX-BEGIN WLOC', 'Apple WLOC = type=http-response', 'WLOC Settings = type=http-request', 'enable = true']:
+    for forbidden in ['Apple-HK.list', 'enable = true']:
         if forbidden in text:
-            raise RuntimeError(f'Shadowrocket 主配置仍内嵌 WLOC/MITM 状态：{forbidden}')
-    mitm_body = text.split('[MITM]', 1)[1]
-    for host in ['gs-loc.apple.com', 'gs-loc-cn.apple.com', 'gsp-ssl.ls.apple.com', 'bluedot.is.autonavi.com']:
-        if host in mitm_body:
-            raise RuntimeError(f'Shadowrocket 主配置仍内嵌 WLOC MITM 域名：{host}')
+            raise RuntimeError(f'Shadowrocket 主配置仍包含旧版配置项：{forbidden}')
     twitter_us = (ROOT / 'Twitter-US.list').read_text()
     for item in ['twitter.com', 'x.com', 'twimg.com', 'twimg.com.cdn.cloudflare.net', 'twitter.com.cdn.cloudflare.net', 't.co']:
         if item not in twitter_us:
@@ -186,10 +178,6 @@ def main() -> None:
             raise RuntimeError(f'UK-Finance.list 不应继续包含 LemFi：{item}')
     if re.search(r'(?m)^🐟 漏网之鱼\s*=', text):
         raise RuntimeError('国内优先模式不应保留可切换的旧兜底策略组')
-    for group in ['💵 美国金融', '💷 英国金融']:
-        line = next(line for _, line in sections['Proxy Group'] if line.startswith(group + ' ='))
-        if ',DIRECT' in line or ',PROXY' in line or not ',REJECT' in line:
-            raise RuntimeError(f'严格金融策略不得回退普通代理或直连，且必须失败关闭：{line}')
     if 'DOMAIN-SUFFIX,uk,🇬🇧 英国节点' in text:
         raise RuntimeError('不应按整个 .uk 后缀统一代理')
     redundant_direct_rules = [
@@ -214,8 +202,12 @@ def main() -> None:
                 raise RuntimeError(f'自动测速组参数未统一：{line}')
     httpdns_exception = text.index('DOMAIN,httpdns-api.aliyuncs.com,DIRECT')
     httpdns_block = text.index('BlockHttpDNS.list,🧱 DNS 防泄露')
-    us_finance_rule = text.index('US-Apps.list,💵 美国金融')
-    uk_finance_rule = text.index('UK-Finance.list,💷 英国金融')
+    us_finance_rule = text.index('US-Apps.list,🇺🇸 美国住宅')
+    uk_finance_rule = text.index('UK-Finance.list,🇬🇧 英国住宅')
+    gmail_rule = text.index('DOMAIN,mail.google.com,📧 邮件服务')
+    gemini_rule = text.index('DOMAIN,gemini.google.com,🔍 谷歌服务')
+    if max(gmail_rule, gemini_rule) >= us_finance_rule:
+        raise RuntimeError('Gmail 和 Gemini 精确规则必须先于美国应用规则集')
     global_rule = text.index('/Global/Global.list,🌍 非中国')
     ntp_exception = text.index('DOMAIN,cn.pool.ntp.org,DIRECT')
     hk_broker_rule = text.index('HK_Broker.list,📈 券商服务')
@@ -227,9 +219,9 @@ def main() -> None:
     generic_mail_rule = text.index('Mail.list,📧 邮件服务')
     microsoft_rule = text.index('Microsoft.list,Ⓜ️ 微软服务')
     apple_rule = text.index('Apple.list,DIRECT')
-    wloc_rule = text.index('DOMAIN-KEYWORD,apple.com,DIRECT')
-    if not httpdns_exception < httpdns_block or not wloc_rule < min(apple_rule, microsoft_rule) or not max(us_finance_rule, uk_finance_rule) < global_rule or not microsoft_mail_rule < min(generic_mail_rule, microsoft_rule):
-        raise RuntimeError('HTTPDNS、WLOC、严格金融或微软邮箱规则顺序错误')
+    apple_keyword_rule = text.index('DOMAIN-KEYWORD,apple.com,DIRECT')
+    if not httpdns_exception < httpdns_block or not apple_keyword_rule < min(apple_rule, microsoft_rule) or not max(us_finance_rule, uk_finance_rule) < global_rule or not microsoft_mail_rule < min(generic_mail_rule, microsoft_rule):
+        raise RuntimeError('HTTPDNS、Apple 直连、地区金融或微软邮箱规则顺序错误')
     urls=set()
     for _,line in sections['Rule']:
         match=re.search(r'https://[^,]+',line)

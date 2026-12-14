@@ -43,11 +43,10 @@ chmod 0755 /jffs/scripts/fengsx-merlin-sync
 
 - 国内域名、Apple 常规服务、国内 HTTPDNS 使用 DIRECT。
 - 蜜雪冰城 `mxbc.net` 使用显式国内直连和国内 DNS，避免仅依赖 GEOIP 兜底。
-- WLOC 规则保持在通用 Apple 规则之前，不受 Apple 直连规则覆盖。
 - Apple 支持页面走香港节点；App Store、iCloud 与其他 Apple 服务继续直连。
 - Twitter/X 及其静态资源固定使用美国节点。
-- 美国金融优先美国住宅/家宽，无可用住宅节点时回退美国普通节点。
-- 英国金融使用英国节点；仅在订阅中存在英国住宅节点时加入住宅候选。
+- 原美国金融规则直接使用美国住宅。
+- 原英国金融规则直接使用英国住宅。
 - 香港银行、汇丰香港和券商服务使用香港节点。
 - 日本、韩国、美国、英国、香港等地区组按节点名称匹配；普通区域组选择低延迟节点。
 - 订阅中的“剩余流量、套餐到期、官网、版本”等说明条目不会进入节点策略组。
@@ -133,7 +132,7 @@ ls -l /koolshare/merlinclash/rule_custom/fengsx_node_endpoints.yaml
 随后实际验证：
 
 - 国内网站与微信图片/视频命中 DIRECT；
-- 美国金融、英国金融、香港银行分别命中对应地区策略；
+- 原三地金融规则分别命中香港家宽、美国住宅和英国住宅，香港银行继续使用原地区策略；
 - 手机仅连 Wi-Fi、Wi-Fi + Shadowrocket、移动网络 + Shadowrocket 三种场景都能访问；
 - DNS 检测不出现本地运营商明文 DNS。
 

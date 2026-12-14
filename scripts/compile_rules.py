@@ -95,7 +95,7 @@ def compile_clash(groups, rules, final, output, marker, include_node_endpoints):
         '    type: select',
         '    proxies:',
         '      - "🤖 AI 服务"',
-        '      - "💵 美国金融"',
+        '      - "🇺🇸 美国住宅"',
         '      - "🚀 节点选择"',
         '      - "DIRECT"',
     ])

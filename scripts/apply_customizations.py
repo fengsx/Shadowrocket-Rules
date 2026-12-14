@@ -16,17 +16,13 @@ KR_GROUP = '🇰🇷 韩国节点 = url-test,url=http://www.gstatic.com/generate
 OTHER_GROUP = '🌐 其他节点 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=0,timeout=5,policy-regex-filter=^(?!.*(?:剩余流量|距离下次重置|套餐到期|官网|节点版本|客户端很旧))((?!(🇭🇰|HK|Hong|hong|香港|深港|沪港|京港|港|🇹🇼|TW|TWN|Taiwan|Taipei|taiwan|台湾|台灣|台北|台中|新北|彰化|🇯🇵|JP|Japan|japan|Tokyo|tokyo|日本|东京|大阪|🇺🇸|US|USA|America|america|United States|美国|凤凰城|洛杉矶|西雅图|芝加哥|纽约|沪美|美|🇬🇧|英国|UK|London|LHR|🇰🇷|韩国|KR|Korea|ICN|SEL)).)*$'
 HK_RESIDENTIAL_GROUP = '🇭🇰 香港家宽 = url-test,url=http://www.gstatic.com/generate_204,interval=300,tolerance=0,timeout=5,policy-regex-filter=(?=.*(?:🇭🇰|HK|Hong|hong|香港|深港|沪港|京港|港))(?=.*(?:家宽|住宅|resident|Resident|RESIDENT|residential|Residential|RESIDENTIAL|home[ _-]*broadband|Home[ _-]*Broadband|HOME[ _-]*BROADBAND))'
 HK_REGULAR_GROUP = '🇭🇰 香港普通 = url-test,url=http://www.gstatic.com/generate_204,interval=300,tolerance=0,timeout=5,policy-regex-filter=^(?=.*(?:🇭🇰|HK|Hong|hong|香港|深港|沪港|京港|港))(?!.*(?:家宽|住宅|resident|Resident|RESIDENT|residential|Residential|RESIDENTIAL|home[ _-]*broadband|Home[ _-]*Broadband|HOME[ _-]*BROADBAND)).*$'
-HK_FINANCE_GROUP = '💳 香港金融 = fallback,🇭🇰 香港家宽,🇭🇰 香港普通,REJECT,url=http://www.gstatic.com/generate_204,interval=300,timeout=5'
 US_RESIDENTIAL_GROUP = '🇺🇸 美国住宅 = url-test,url=https://chatgpt.com/cdn-cgi/trace,interval=300,tolerance=0,timeout=5,policy-regex-filter=(?=.*(?:🇺🇸|US|USA|America|United States|美国|凤凰城|洛杉矶|西雅图|芝加哥|纽约))(?=.*(?:家宽|住宅|resident|Resident|RESIDENT|residential|Residential|RESIDENTIAL|home[ _-]*broadband|Home[ _-]*Broadband|HOME[ _-]*BROADBAND))'
 UK_RESIDENTIAL_GROUP = '🇬🇧 英国住宅 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=0,timeout=5,policy-regex-filter=(?=.*(?:🇬🇧|英国|UK|London|LHR))(?=.*(?:家宽|住宅|resident|Resident|RESIDENT|residential|Residential|RESIDENTIAL|home[ _-]*broadband|Home[ _-]*Broadband|HOME[ _-]*BROADBAND))'
 US_REGULAR_GROUP = '🇺🇸 美国普通 = url-test,url=https://chatgpt.com/cdn-cgi/trace,interval=300,tolerance=0,timeout=5,policy-regex-filter=^(?=.*(?:🇺🇸|US|USA|America|United States|美国|凤凰城|洛杉矶|西雅图|芝加哥|纽约))(?!.*(?:家宽|住宅|resident|Resident|RESIDENT|residential|Residential|RESIDENTIAL|home[ _-]*broadband|Home[ _-]*Broadband|HOME[ _-]*BROADBAND)).*$'
 UK_REGULAR_GROUP = '🇬🇧 英国普通 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=0,timeout=5,policy-regex-filter=^(?=.*(?:🇬🇧|英国|UK|London|LHR))(?!.*(?:家宽|住宅|resident|Resident|RESIDENT|residential|Residential|RESIDENTIAL|home[ _-]*broadband|Home[ _-]*Broadband|HOME[ _-]*BROADBAND)).*$'
 AI_GROUP = '🤖 AI 服务 = fallback,🇺🇸 美国住宅,🇺🇸 美国普通,REJECT,url=https://chatgpt.com/cdn-cgi/trace,interval=300,timeout=5'
-US_FINANCE_GROUP = '💵 美国金融 = fallback,🇺🇸 美国住宅,🇺🇸 美国普通,REJECT,url=http://www.gstatic.com/generate_204,interval=300,timeout=5'
-UK_FINANCE_GROUP = '💷 英国金融 = fallback,🇬🇧 英国住宅,🇬🇧 英国普通,REJECT,url=http://www.gstatic.com/generate_204,interval=300,timeout=5'
 DNS_GROUP = '🧱 DNS 防泄露 = select,REJECT,🚀 节点选择,DIRECT,policy-select-name=REJECT'
-HOME_BROADBAND_GROUP = '🏠 家宽节点 = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=80,timeout=5,policy-regex-filter=家宽|住宅|resident|Resident|RESIDENT|residential|Residential|RESIDENTIAL|home[ _-]*broadband|Home[ _-]*Broadband|HOME[ _-]*BROADBAND'
-ACADEMIC_GROUP = '📚 学术网站 = select,🏠 家宽节点,🇭🇰 香港节点,🇺🇸 美国住宅,🇯🇵 日本节点,🇰🇷 韩国节点,DIRECT,REJECT,policy-select-name=🏠 家宽节点'
+ACADEMIC_GROUP = '📚 学术网站 = select,🇺🇸 美国住宅,🇭🇰 香港节点,🇯🇵 日本节点,🇰🇷 韩国节点,DIRECT,REJECT,policy-select-name=🇺🇸 美国住宅'
 GOOGLE_GROUP = '🔍 谷歌服务 = select,🇺🇸 美国节点,REJECT,policy-select-name=🇺🇸 美国节点'
 SOCIAL_MEDIA_GROUP = '🌐 社交媒体 = fallback,🇺🇸 美国节点,PROXY,url=http://www.gstatic.com/generate_204,interval=300,timeout=5'
 MAIL_GROUP = '📧 邮件服务 = url-test,🇯🇵 日本节点,🇭🇰 香港节点,🇺🇸 美国节点,🇬🇧 英国节点,🇰🇷 韩国节点,🌐 其他节点,url=http://www.gstatic.com/generate_204,interval=300,tolerance=50,timeout=5'
@@ -46,8 +42,10 @@ GENERAL_SETTINGS = {
 }
 PERSONAL_BLOCK = f'''# CODEX-BEGIN PERSONAL POLICIES
 DOMAIN-KEYWORD,apple.com,DIRECT
-DOMAIN-SUFFIX,one.wirexapp.com,💳 香港金融
-DOMAIN-SUFFIX,wirex.one,💳 香港金融
+DOMAIN,mail.google.com,📧 邮件服务
+DOMAIN,gemini.google.com,🔍 谷歌服务
+DOMAIN-SUFFIX,one.wirexapp.com,🇭🇰 香港家宽
+DOMAIN-SUFFIX,wirex.one,🇭🇰 香港家宽
 # Qoder / QoderWork 官方站、API、更新下载与工作区域名全部直连。
 DOMAIN-SUFFIX,qoder.com,DIRECT
 DOMAIN-SUFFIX,qoder.cn,DIRECT
@@ -81,18 +79,14 @@ DOMAIN-SUFFIX,mira.tm.svc.cloud.microsoft,📮 微软邮箱
 RULE-SET,{FORK_RAW}/Mailcom-US.list,🇺🇸 美国节点
 DOMAIN-SUFFIX,myequifax.com,🇺🇸 美国节点
 DOMAIN-SUFFIX,rakuten.com,🇺🇸 美国节点
-RULE-SET,{FORK_RAW}/US-Apps.list,💵 美国金融
-RULE-SET,{FORK_RAW}/UK-Finance.list,💷 英国金融
-RULE-SET,{FORK_RAW}/FSM-HK.list,💳 香港金融
+RULE-SET,{FORK_RAW}/US-Apps.list,🇺🇸 美国住宅
+RULE-SET,{FORK_RAW}/UK-Finance.list,🇬🇧 英国住宅
+RULE-SET,{FORK_RAW}/FSM-HK.list,🇭🇰 香港家宽
 # SoSIM、MyCUniq 与八达通直接使用香港节点，避免为少量域名增加远程规则依赖。
 DOMAIN-SUFFIX,sosimhk.com,🇭🇰 香港节点
 DOMAIN-SUFFIX,cuniq.com,🇭🇰 香港节点
 DOMAIN-SUFFIX,octopus.com.hk,🇭🇰 香港节点
 DOMAIN-SUFFIX,octopuscards.com,🇭🇰 香港节点
-DOMAIN,wloc.qor.com.cn,DIRECT
-DOMAIN-SUFFIX,fengsx.workers.dev,DIRECT
-DOMAIN,bluedot.is.autonavi.com,DIRECT
-DOMAIN,bluedot.is.autonavi.com.gds.alibabadns.com,DIRECT
 
 # Twitter / X 使用独立远程规则集；更新域名时不替换完整配置。
 RULE-SET,{FORK_RAW}/Twitter-US.list,🌐 社交媒体
@@ -123,7 +117,6 @@ DOMAIN-SUFFIX,httpdns.baidubce.com,DIRECT
 DOMAIN-SUFFIX,httpsdns.baidu.com,DIRECT
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/BlockHttpDNS/BlockHttpDNS.list,🧱 DNS 防泄露
 # CODEX-END PERSONAL POLICIES'''
-WLOC_HOSTS = ['gs-loc.apple.com', 'gs-loc-cn.apple.com', 'gsp-ssl.ls.apple.com', 'bluedot.is.autonavi.com', 'bluedot.is.autonavi.com.gds.alibabadns.com']
 
 def replace_managed(text: str, begin: str, end: str, block: str, anchor: str) -> str:
     pattern = re.compile(re.escape(begin) + r'.*?' + re.escape(end), re.DOTALL)
@@ -132,10 +125,6 @@ def replace_managed(text: str, begin: str, end: str, block: str, anchor: str) ->
     if anchor not in text:
         raise RuntimeError(f'缺少插入锚点：{anchor}')
     return text.replace(anchor, anchor + block + '\n\n', 1)
-
-def remove_managed(text: str, begin: str, end: str) -> str:
-    pattern = re.compile(re.escape(begin) + r'.*?' + re.escape(end) + r'\n*', re.DOTALL)
-    return pattern.sub('', text, count=1)
 
 def ensure_group_line(text: str, prefix: str, line: str, anchor_prefix: str) -> str:
     pattern = re.compile(rf'(?m)^{re.escape(prefix)}.*$')
@@ -187,7 +176,7 @@ def main() -> None:
     text = text.replace(UPSTREAM_RAW, FORK_RAW)
     text = text.replace(LEGACY_FORK_RAW, FORK_RAW)
     text = text.replace('https://sub.qor.com.cn/rules/', FORK_RAW + '/')
-    # 完整配置更新会重置本机 WLOC 模块、MITM 状态或 CA 关联，因此禁止主配置自更新。
+    # 禁用完整配置自动更新以保留设备上的 MITM 与 CA 设置。
     text = re.sub(r'(?m)^update-url\s*=.*\n?', '', text)
     for key, value in GENERAL_SETTINGS.items():
         text = ensure_general_setting(text, key, value)
@@ -206,15 +195,11 @@ def main() -> None:
     text = ensure_group_line(text, '🇬🇧 英国住宅 =', UK_RESIDENTIAL_GROUP, '🇬🇧 英国节点 =')
     text = ensure_group_line(text, '🇺🇸 美国普通 =', US_REGULAR_GROUP, '🇺🇸 美国住宅 =')
     text = ensure_group_line(text, '🇬🇧 英国普通 =', UK_REGULAR_GROUP, '🇬🇧 英国住宅 =')
-    text = re.sub(r'(?m)^(?:📍 WLOC 定位|🍏 苹果服务|🍎 苹果推送)\s*=.*\n?', '', text)
+    text = re.sub(r'(?m)^(?:🍏 苹果服务|🍎 苹果推送)\s*=.*\n?', '', text)
     text = re.sub(r',(?:🍏 苹果服务|🍎 苹果推送)$', ',DIRECT', text, flags=re.MULTILINE)
-    text = ensure_group_line(text, '💵 美国金融 =', US_FINANCE_GROUP, '📈 券商服务 =')
-    text = ensure_group_line(text, '💷 英国金融 =', UK_FINANCE_GROUP, '💵 美国金融 =')
     text = ensure_group_line(text, '🇭🇰 香港家宽 =', HK_RESIDENTIAL_GROUP, '🇭🇰 香港节点 =')
     text = ensure_group_line(text, '🇭🇰 香港普通 =', HK_REGULAR_GROUP, '🇭🇰 香港家宽 =')
-    text = ensure_group_line(text, '💳 香港金融 =', HK_FINANCE_GROUP, '📈 券商服务 =')
-    text = ensure_group_line(text, '🏠 家宽节点 =', HOME_BROADBAND_GROUP, '🌐 其他节点 =')
-    text = ensure_group_line(text, '📚 学术网站 =', ACADEMIC_GROUP, '💷 英国金融 =')
+    text = ensure_group_line(text, '📚 学术网站 =', ACADEMIC_GROUP, '📈 券商服务 =')
     text = ensure_group_line(text, '🧱 DNS 防泄露 =', DNS_GROUP, '🌐 其他节点 =')
     text = ensure_group_line(text, '🤖 AI 服务 =', AI_GROUP, '🧱 DNS 防泄露 =')
     text = ensure_group_line(text, '🔍 谷歌服务 =', GOOGLE_GROUP, '🤖 AI 服务 =')
@@ -223,7 +208,7 @@ def main() -> None:
     text = ensure_group_line(text, '📧 邮件服务 =', MAIL_GROUP, 'Ⓜ️ 微软服务 =')
     text = ensure_group_line(text, 'Ⓜ️ 微软服务 =', MICROSOFT_GROUP, '📧 邮件服务 =')
     text = ensure_group_line(text, '📮 微软邮箱 =', MICROSOFT_MAIL_GROUP, '📧 邮件服务 =')
-    # 国内优先模式：未知流量默认直连；严格金融规则在此前已优先匹配并失败关闭。
+    # 国内优先模式：未知流量默认直连；地区金融规则在此前优先匹配。
     text = re.sub(r'(?m)^FINAL,.*$', 'FINAL,DIRECT', text, count=1)
     # FINAL 已直接指定 DIRECT，不再保留容易误选为代理的旧兜底策略组。
     text = re.sub(r'(?m)^🐟 漏网之鱼\s*=.*\n?', '', text, count=1)
@@ -231,14 +216,11 @@ def main() -> None:
     text = normalize_auto_test_groups(text)
     text = re.sub(r'(?m)^RULE-SET,https://raw\.githubusercontent\.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/BlockHttpDNS/BlockHttpDNS\.list,.*\n?', '', text)
     text = replace_managed(text, '# CODEX-BEGIN PERSONAL POLICIES', '# CODEX-END PERSONAL POLICIES', PERSONAL_BLOCK, '[Rule]\n')
-    # WLOC 脚本与 MITM 域名由 fengsx/wloc 的独立模块维护，避免完整配置更新替换本机 CA 状态。
-    text = remove_managed(text, '# CODEX-BEGIN WLOC', '# CODEX-END WLOC')
-    text = text.replace('# WLOC HTTPS 解密域名覆盖：Apple 定位、Apple gsp-ssl 与高德定位', '# Google 防跳转所需的 HTTPS 解密域名')
     text = re.sub(r'(?ms)^\[Script\]\n\s*(?=^\[)', '', text, count=1)
     mitm = re.search(r'(?m)^hostname\s*=\s*(.*)$', text)
     if not mitm:
         raise RuntimeError('缺少 MITM hostname')
-    hosts = [item.strip() for item in mitm.group(1).split(',') if item.strip() and item.strip() not in WLOC_HOSTS]
+    hosts = [item.strip() for item in mitm.group(1).split(',') if item.strip()]
     text = text[:mitm.start()] + 'hostname = ' + ', '.join(hosts) + text[mitm.end():]
     mitm_section = re.search(r'(?ms)^\[MITM\]\n(?P<body>.*?)(?=^\[|\Z)', text)
     if not mitm_section:
