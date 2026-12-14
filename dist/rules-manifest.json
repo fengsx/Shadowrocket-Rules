@@ -98,7 +98,7 @@
         "tolerance": "50",
         "url": "https://chatgpt.com/cdn-cgi/trace"
       },
-      "name": "🇺🇸 美国住宅",
+      "name": "🇺🇸 美国家宽",
       "options": [],
       "type": "url-test"
     },
@@ -134,7 +134,7 @@
         "tolerance": "50",
         "url": "http://www.gstatic.com/generate_204"
       },
-      "name": "🇬🇧 英国住宅",
+      "name": "🇬🇧 英国家宽",
       "options": [],
       "type": "url-test"
     },
@@ -207,7 +207,7 @@
       },
       "name": "🤖 AI 服务",
       "options": [
-        "🇺🇸 美国住宅",
+        "🇺🇸 美国家宽",
         "🇺🇸 美国普通",
         "REJECT"
       ],
@@ -354,11 +354,25 @@
     },
     {
       "attributes": {
-        "policy-select-name": "🇺🇸 美国住宅"
+        "interval": "300",
+        "timeout": "5",
+        "url": "http://www.gstatic.com/generate_204"
+      },
+      "name": "💷 英国金融",
+      "options": [
+        "🇬🇧 英国家宽",
+        "🇬🇧 英国普通",
+        "REJECT"
+      ],
+      "type": "fallback"
+    },
+    {
+      "attributes": {
+        "policy-select-name": "🇺🇸 美国家宽"
       },
       "name": "📚 学术网站",
       "options": [
-        "🇺🇸 美国住宅",
+        "🇺🇸 美国家宽",
         "🇭🇰 香港节点",
         "🇯🇵 日本节点",
         "🇰🇷 韩国节点",
@@ -672,7 +686,7 @@
       "kind": "rule_set",
       "noResolve": false,
       "position": 340,
-      "target": "🇺🇸 美国住宅",
+      "target": "🇺🇸 美国家宽",
       "value": "https://raw.githubusercontent.com/fengsx/Shadowrocket-Rules/refs/heads/main/US-Apps.list"
     },
     {
@@ -680,7 +694,7 @@
       "kind": "rule_set",
       "noResolve": false,
       "position": 350,
-      "target": "🇬🇧 英国住宅",
+      "target": "💷 英国金融",
       "value": "https://raw.githubusercontent.com/fengsx/Shadowrocket-Rules/refs/heads/main/UK-Finance.list"
     },
     {
@@ -1312,6 +1326,6 @@
   "source": {
     "path": "Shadowrocket.conf",
     "repository": "fengsx/Shadowrocket-Rules",
-    "sha256": "3567fdb1acd44a9c7ac51cd2a1e0bbffd662ee1e56c25f4482b23debfb8bd57d"
+    "sha256": "96d354bf64b9ec8dbcf561c086b44db01c02dc78e1f426c7d261de042466e8e3"
   }
 }

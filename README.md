@@ -100,7 +100,7 @@ MIT
 本 fork 在上游完整规则基础上增加：
 
 - 美国策略：Amazon、eBay、Oracle、Equifax、Google.com、Majority、Talkatone、Capital One、Red Pocket、Revolut。
-- 英国金融策略：Krak、Kraken、Lloyds、Zopa、Monzo、Freetrade、Tide、Trading 212、Plum、iFAST GB，默认使用英国住宅。
+- 英国金融策略：Krak、Kraken、Lloyds、Zopa、Monzo、Freetrade、Tide、Trading 212、Plum、iFAST GB，优先使用英国家宽，英国普通节点备用，两者不可用时拒绝。
 - 英国、韩国节点策略组，便于不同设备独立选择默认出口。
 - DNS 覆写使用 Cloudflare / Google DoH 经代理并行查询；代理 DNS 失败时回退直连的加密 Cloudflare DoH；国内直连域名继续使用系统 DNS。
 - 仓库内规则使用本 fork 的地址。

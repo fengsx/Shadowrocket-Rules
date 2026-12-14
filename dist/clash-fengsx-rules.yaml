@@ -13,7 +13,7 @@ proxy-groups:
     type: select
     proxies:
       - "🤖 AI 服务"
-      - "🇺🇸 美国住宅"
+      - "🇺🇸 美国家宽"
       - "🚀 节点选择"
       - "DIRECT"
   - name: "🚀 节点选择"
@@ -85,7 +85,7 @@ proxy-groups:
     interval: 300
     tolerance: 50
     lazy: true
-  - name: "🇺🇸 美国住宅"
+  - name: "🇺🇸 美国家宽"
     type: url-test
     include-all: true
     exclude-filter: "剩余流量|距离下次重置|套餐到期|官网|节点版本|客户端很旧"
@@ -112,9 +112,10 @@ proxy-groups:
     interval: 300
     tolerance: 50
     lazy: true
-  - name: "🇬🇧 英国住宅"
+  - name: "🇬🇧 英国家宽"
     type: url-test
     include-all: true
+    empty-fallback: REJECT
     exclude-filter: "剩余流量|距离下次重置|套餐到期|官网|节点版本|客户端很旧"
     filter: "(?=.*(?:🇬🇧|英国|UK|London|LHR))(?=.*(?:家宽|住宅|resident|Resident|RESIDENT|residential|Residential|RESIDENTIAL|home[ _-]*broadband|Home[ _-]*Broadband|HOME[ _-]*BROADBAND))"
     url: "http://www.gstatic.com/generate_204"
@@ -124,6 +125,7 @@ proxy-groups:
   - name: "🇬🇧 英国普通"
     type: url-test
     include-all: true
+    empty-fallback: REJECT
     exclude-filter: "剩余流量|距离下次重置|套餐到期|官网|节点版本|客户端很旧"
     filter: "^(?=.*(?:🇬🇧|英国|UK|London|LHR))(?!.*(?:家宽|住宅|resident|Resident|RESIDENT|residential|Residential|RESIDENTIAL|home[ _-]*broadband|Home[ _-]*Broadband|HOME[ _-]*BROADBAND)).*$"
     url: "http://www.gstatic.com/generate_204"
@@ -163,7 +165,7 @@ proxy-groups:
   - name: "🤖 AI 服务"
     type: fallback
     proxies:
-      - "🇺🇸 美国住宅"
+      - "🇺🇸 美国家宽"
       - "🇺🇸 美国普通"
       - "REJECT"
     url: "https://chatgpt.com/cdn-cgi/trace"
@@ -242,10 +244,19 @@ proxy-groups:
       - "DIRECT"
       - "🚀 节点选择"
       - "REJECT"
+  - name: "💷 英国金融"
+    type: fallback
+    proxies:
+      - "🇬🇧 英国家宽"
+      - "🇬🇧 英国普通"
+      - "REJECT"
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+    lazy: true
   - name: "📚 学术网站"
     type: select
     proxies:
-      - "🇺🇸 美国住宅"
+      - "🇺🇸 美国家宽"
       - "🇭🇰 香港节点"
       - "🇯🇵 日本节点"
       - "🇰🇷 韩国节点"
@@ -508,8 +519,8 @@ rules:
   - RULE-SET,fengsx_mailcom_us,🇺🇸 美国节点
   - DOMAIN-SUFFIX,myequifax.com,🇺🇸 美国节点
   - DOMAIN-SUFFIX,rakuten.com,🇺🇸 美国节点
-  - RULE-SET,fengsx_us_apps,🇺🇸 美国住宅
-  - RULE-SET,fengsx_uk_finance,🇬🇧 英国住宅
+  - RULE-SET,fengsx_us_apps,🇺🇸 美国家宽
+  - RULE-SET,fengsx_uk_finance,💷 英国金融
   - RULE-SET,fengsx_fsm_hk,🇭🇰 香港家宽
   - DOMAIN-SUFFIX,sosimhk.com,🇭🇰 香港节点
   - DOMAIN-SUFFIX,cuniq.com,🇭🇰 香港节点

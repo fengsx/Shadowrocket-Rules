@@ -95,7 +95,7 @@ def compile_clash(groups, rules, final, output, marker, include_node_endpoints):
         '    type: select',
         '    proxies:',
         '      - "🤖 AI 服务"',
-        '      - "🇺🇸 美国住宅"',
+        '      - "🇺🇸 美国家宽"',
         '      - "🚀 节点选择"',
         '      - "DIRECT"',
     ])
@@ -106,6 +106,8 @@ def compile_clash(groups, rules, final, output, marker, include_node_endpoints):
         lines.append(f'    type: {kind}')
         if kind == 'url-test':
             lines.append('    include-all: true')
+            if name in {'🇬🇧 英国家宽', '🇬🇧 英国普通'}:
+                lines.append('    empty-fallback: REJECT')
             lines.append(f'    exclude-filter: {yaml_value(METADATA_EXCLUDE)}')
             lines.append(f'    filter: {yaml_value(group["attributes"].get("policy-regex-filter", ".+"))}')
             lines.append(f'    url: {yaml_value(group["attributes"].get("url", "https://www.gstatic.com/generate_204"))}')

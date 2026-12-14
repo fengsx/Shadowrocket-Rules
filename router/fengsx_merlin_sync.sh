@@ -14,7 +14,8 @@ LOG=/tmp/fengsx_merlin_sync.log
 # 镜像可能长时间缓存旧产物，缺少这些关键个人规则时必须拒绝安装。
 TEMPLATE_REQUIRED_RULES='DOMAIN-SUFFIX,qoder.com,DIRECT
 DOMAIN-SUFFIX,qoderwork.com,DIRECT
-DOMAIN-SUFFIX,outlook.com'
+DOMAIN-SUFFIX,outlook.com
+RULE-SET,fengsx_uk_finance,💷 英国金融'
 
 log() {
     logger -t fengsx-merlin "$*"
@@ -95,7 +96,11 @@ template_is_current() {
     "$YQ" eval '.' "$file" >/dev/null 2>&1 || return 1
     grep -q 'cdn.jsdmirror.com/' "$file" || return 1
     ! grep -q 'raw.githubusercontent.com/' "$file" || return 1
-    for rule in $TEMPLATE_REQUIRED_RULES; do
+    for name in '🇬🇧 英国家宽' '🇬🇧 英国普通'; do
+        empty_fallback=$(FENGSX_GROUP="$name" "$YQ" eval '."proxy-groups"[] | select(.name == strenv(FENGSX_GROUP)) | ."empty-fallback"' "$file") || return 1
+        [ "$empty_fallback" = REJECT ] || return 1
+    done
+    printf '%s\n' "$TEMPLATE_REQUIRED_RULES" | while IFS= read -r rule; do
         grep -Fq "$rule" "$file" || { log "规则模板缺少关键规则：$rule"; return 1; }
     done
 }

@@ -91,13 +91,13 @@ describe("节点解析与输出", () => {
       name: "🇬🇧 英国节点", type: "url-test", options: [], attributes: { "policy-regex-filter": "英国|UK" },
     });
     missingRegion.policyGroups.push({
-      name: "🇬🇧 英国住宅", type: "url-test", options: [], attributes: { "policy-regex-filter": "英国.*住宅" },
+      name: "🇬🇧 英国家宽", type: "url-test", options: [], attributes: { "policy-regex-filter": "英国.*住宅" },
     });
     missingRegion.policyGroups.push({
       name: "🇬🇧 英国普通", type: "url-test", options: [], attributes: { "policy-regex-filter": "英国(?!.*住宅)" },
     });
     missingRegion.policyGroups.push({
-      name: "英国测试回退", type: "fallback", options: ["🇬🇧 英国住宅", "🇬🇧 英国普通", "REJECT"],
+      name: "英国测试回退", type: "fallback", options: ["🇬🇧 英国家宽", "🇬🇧 英国普通", "REJECT"],
       attributes: { url: "https://www.gstatic.com/generate_204", interval: "300" },
     });
     const fallback = parse(renderMihomo(nodes, missingRegion, false)) as any;
@@ -106,7 +106,7 @@ describe("节点解析与输出", () => {
     const ukFallback = fallback["proxy-groups"].find((group: any) => group.name === "英国测试回退");
     const usGroup = fallback["proxy-groups"].find((group: any) => group.name === "🇺🇸 美国节点");
     expect(ukFallback.type).toBe("fallback");
-    expect(ukFallback.proxies).toEqual(["🇬🇧 英国住宅", "🇬🇧 英国普通", "REJECT"]);
+    expect(ukFallback.proxies).toEqual(["🇬🇧 英国家宽", "🇬🇧 英国普通", "REJECT"]);
     expect(ukFallback.interval).toBe(300);
     expect(usGroup.proxies).toEqual(["美国 Reality"]);
     expect(usGroup.type).toBe("url-test");

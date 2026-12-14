@@ -88,9 +88,9 @@ def main() -> None:
         'FINAL,DIRECT',
         'DOMAIN-SUFFIX,getapril.com,🇺🇸 美国节点',
         'Mailcom-US.list,🇺🇸 美国节点',
-        'US-Apps.list,🇺🇸 美国住宅',
+        'US-Apps.list,🇺🇸 美国家宽',
         'FSM-HK.list,🇭🇰 香港家宽',
-        'UK-Finance.list,🇬🇧 英国住宅',
+        'UK-Finance.list,💷 英国金融',
         'DOMAIN-SUFFIX,qoder.com,DIRECT',
         'DOMAIN-SUFFIX,qoder.cn,DIRECT',
         'DOMAIN-SUFFIX,qoder.com.cn,DIRECT',
@@ -108,12 +108,13 @@ def main() -> None:
         'DOMAIN-SUFFIX,ethenapay.co,🇭🇰 香港节点',
         'DOMAIN,pay.ethena.fi,🇭🇰 香港节点',
         'DOMAIN-SUFFIX,worldfirst.com.cn,🔒 国内服务',
-        '📚 学术网站 = select,🇺🇸 美国住宅,🇭🇰 香港节点,🇯🇵 日本节点,🇰🇷 韩国节点,DIRECT,REJECT,policy-select-name=🇺🇸 美国住宅',
-        '🤖 AI 服务 = fallback,🇺🇸 美国住宅,🇺🇸 美国普通,REJECT',
-        '🇺🇸 美国住宅 = url-test',
-        '🇬🇧 英国住宅 = url-test',
+        '📚 学术网站 = select,🇺🇸 美国家宽,🇭🇰 香港节点,🇯🇵 日本节点,🇰🇷 韩国节点,DIRECT,REJECT,policy-select-name=🇺🇸 美国家宽',
+        '🤖 AI 服务 = fallback,🇺🇸 美国家宽,🇺🇸 美国普通,REJECT',
+        '🇺🇸 美国家宽 = url-test',
+        '🇬🇧 英国家宽 = url-test',
         '🇺🇸 美国普通 = url-test',
         '🇬🇧 英国普通 = url-test',
+        '💷 英国金融 = fallback,🇬🇧 英国家宽,🇬🇧 英国普通,REJECT',
         'Ⓜ️ 微软服务 = select,🚀 节点选择,PROXY,DIRECT,REJECT',
         '📮 微软邮箱 = select,DIRECT,🚀 节点选择,PROXY,REJECT,policy-select-name=DIRECT',
         '🏦 汇丰香港 = select,🇭🇰 香港节点,DIRECT',
@@ -202,8 +203,8 @@ def main() -> None:
                 raise RuntimeError(f'自动测速组参数未统一：{line}')
     httpdns_exception = text.index('DOMAIN,httpdns-api.aliyuncs.com,DIRECT')
     httpdns_block = text.index('BlockHttpDNS.list,🧱 DNS 防泄露')
-    us_finance_rule = text.index('US-Apps.list,🇺🇸 美国住宅')
-    uk_finance_rule = text.index('UK-Finance.list,🇬🇧 英国住宅')
+    us_finance_rule = text.index('US-Apps.list,🇺🇸 美国家宽')
+    uk_finance_rule = text.index('UK-Finance.list,💷 英国金融')
     gmail_rule = text.index('DOMAIN,mail.google.com,📧 邮件服务')
     gemini_rule = text.index('DOMAIN,gemini.google.com,🔍 谷歌服务')
     if max(gmail_rule, gemini_rule) >= us_finance_rule:
