@@ -96,7 +96,7 @@ template_is_current() {
     "$YQ" eval '.' "$file" >/dev/null 2>&1 || return 1
     grep -q 'cdn.jsdmirror.com/' "$file" || return 1
     ! grep -q 'raw.githubusercontent.com/' "$file" || return 1
-    for name in '🇬🇧 英国家宽' '🇬🇧 英国普通'; do
+    for name in '🇺🇸 美国家宽' '🇭🇰 香港家宽' '🇬🇧 英国家宽' '🇬🇧 英国普通'; do
         empty_fallback=$(FENGSX_GROUP="$name" "$YQ" eval '."proxy-groups"[] | select(.name == strenv(FENGSX_GROUP)) | ."empty-fallback"' "$file") || return 1
         [ "$empty_fallback" = REJECT ] || return 1
     done

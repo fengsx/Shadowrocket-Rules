@@ -106,7 +106,7 @@ def compile_clash(groups, rules, final, output, marker, include_node_endpoints):
         lines.append(f'    type: {kind}')
         if kind == 'url-test':
             lines.append('    include-all: true')
-            if name in {'🇬🇧 英国家宽', '🇬🇧 英国普通'}:
+            if name in {'🇺🇸 美国家宽', '🇭🇰 香港家宽', '🇬🇧 英国家宽', '🇬🇧 英国普通'}:
                 lines.append('    empty-fallback: REJECT')
             lines.append(f'    exclude-filter: {yaml_value(METADATA_EXCLUDE)}')
             lines.append(f'    filter: {yaml_value(group["attributes"].get("policy-regex-filter", ".+"))}')
