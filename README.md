@@ -69,6 +69,12 @@
 
 
 
+## Apple 智能与 Siri
+
+已整合 [AppleFlow](https://github.com/Kianuni/AppleFlow) 的 Siri 直连和真实 IP 设置，无需叠加模块。普通 Siri、听写和 Spotlight 搜索直连，在线 Siri AI（`api-siri-prod.apple.com`）、私有云计算（PCC）及相册高质量消除走 🤖 AI 服务。苹果推送仍由 🍎 苹果推送 策略组控制。
+
+请同时更新主配置和 `AI.list`，然后重新连接。仅刷新规则集不会应用新的 DNS 设置。配置保留 `block-quic = all-proxy`，如需排查 PCC 连接问题，可在支持 UDP 的节点上临时测试 `always-allow`，该设置会影响所有代理连接。
+
 ## 规则集来源
 
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) — 主要规则集
