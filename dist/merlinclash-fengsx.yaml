@@ -588,6 +588,11 @@ rules:
   - DOMAIN,translate.googleapis.com,📹 油管视频
   - DOMAIN,translate-pa.googleapis.com,📹 油管视频
   - RULE-SET,fengsx_google,🔍 谷歌服务
+  - DOMAIN-SUFFIX,guzzoni.apple.com,DIRECT
+  - DOMAIN-SUFFIX,siri.apple.com,DIRECT
+  - DOMAIN,dejavu.apple.com,DIRECT
+  - DOMAIN,sequoia.apple.com,DIRECT
+  - DOMAIN-SUFFIX,smoot.apple.com,DIRECT
   - RULE-SET,fengsx_ai,🤖 AI 服务
   - RULE-SET,fengsx_you_tube,📹 油管视频
   - RULE-SET,fengsx_bili_bili,🔒 国内服务

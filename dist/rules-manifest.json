@@ -1171,153 +1171,193 @@
     },
     {
       "id": "rule-0095",
-      "kind": "rule_set",
+      "kind": "domain_suffix",
       "noResolve": false,
       "position": 950,
-      "target": "🤖 AI 服务",
-      "value": "https://raw.githubusercontent.com/fengsx/Shadowrocket-Rules/refs/heads/main/AI.list"
+      "target": "DIRECT",
+      "value": "guzzoni.apple.com"
     },
     {
       "id": "rule-0096",
-      "kind": "rule_set",
+      "kind": "domain_suffix",
       "noResolve": false,
       "position": 960,
-      "target": "📹 油管视频",
-      "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/YouTube/YouTube.list"
+      "target": "DIRECT",
+      "value": "siri.apple.com"
     },
     {
       "id": "rule-0097",
-      "kind": "rule_set",
+      "kind": "domain",
       "noResolve": false,
       "position": 970,
-      "target": "🔒 国内服务",
-      "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/BiliBili/BiliBili.list"
+      "target": "DIRECT",
+      "value": "dejavu.apple.com"
     },
     {
       "id": "rule-0098",
-      "kind": "rule_set",
+      "kind": "domain",
       "noResolve": false,
       "position": 980,
-      "target": "🏠 私有网络",
-      "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Lan/Lan.list"
+      "target": "DIRECT",
+      "value": "sequoia.apple.com"
     },
     {
       "id": "rule-0099",
-      "kind": "rule_set",
+      "kind": "domain_suffix",
       "noResolve": false,
       "position": 990,
-      "target": "📲 电报消息",
-      "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Telegram/Telegram.list"
+      "target": "DIRECT",
+      "value": "smoot.apple.com"
     },
     {
       "id": "rule-0100",
       "kind": "rule_set",
       "noResolve": false,
       "position": 1000,
-      "target": "🐱 代码托管",
-      "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/GitHub/GitHub.list"
+      "target": "🤖 AI 服务",
+      "value": "https://raw.githubusercontent.com/fengsx/Shadowrocket-Rules/refs/heads/main/AI.list"
     },
     {
       "id": "rule-0101",
       "kind": "rule_set",
       "noResolve": false,
       "position": 1010,
-      "target": "🐱 代码托管",
-      "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/GitLab/GitLab.list"
+      "target": "📹 油管视频",
+      "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/YouTube/YouTube.list"
     },
     {
       "id": "rule-0102",
       "kind": "rule_set",
       "noResolve": false,
       "position": 1020,
-      "target": "🐱 代码托管",
-      "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Atlassian/Atlassian.list"
+      "target": "🔒 国内服务",
+      "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/BiliBili/BiliBili.list"
     },
     {
       "id": "rule-0103",
       "kind": "rule_set",
       "noResolve": false,
       "position": 1030,
-      "target": "Ⓜ️ 微软服务",
-      "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Microsoft/Microsoft.list"
+      "target": "🏠 私有网络",
+      "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Lan/Lan.list"
     },
     {
       "id": "rule-0104",
       "kind": "rule_set",
       "noResolve": false,
       "position": 1040,
-      "target": "🏦 汇丰香港",
-      "value": "https://raw.githubusercontent.com/fengsx/Shadowrocket-Rules/refs/heads/main/HSBC_HK.list"
+      "target": "📲 电报消息",
+      "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Telegram/Telegram.list"
     },
     {
       "id": "rule-0105",
       "kind": "rule_set",
       "noResolve": false,
       "position": 1050,
-      "target": "🏦 香港银行",
-      "value": "https://raw.githubusercontent.com/fengsx/Shadowrocket-Rules/refs/heads/main/HK_Banks_Direct.list"
+      "target": "🐱 代码托管",
+      "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/GitHub/GitHub.list"
     },
     {
       "id": "rule-0106",
       "kind": "rule_set",
       "noResolve": false,
       "position": 1060,
-      "target": "📈 券商服务",
-      "value": "https://raw.githubusercontent.com/fengsx/Shadowrocket-Rules/refs/heads/main/HK_Broker.list"
+      "target": "🐱 代码托管",
+      "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/GitLab/GitLab.list"
     },
     {
       "id": "rule-0107",
       "kind": "rule_set",
       "noResolve": false,
       "position": 1070,
-      "target": "DIRECT",
-      "value": "https://raw.githubusercontent.com/fengsx/Shadowrocket-Rules/refs/heads/main/Apple.list"
+      "target": "🐱 代码托管",
+      "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Atlassian/Atlassian.list"
     },
     {
       "id": "rule-0108",
-      "kind": "domain_set",
+      "kind": "rule_set",
       "noResolve": false,
       "position": 1080,
-      "target": "DIRECT",
-      "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Apple/Apple_Domain.list"
+      "target": "Ⓜ️ 微软服务",
+      "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Microsoft/Microsoft.list"
     },
     {
       "id": "rule-0109",
       "kind": "rule_set",
       "noResolve": false,
       "position": 1090,
-      "target": "🔒 国内服务",
-      "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/China/China.list"
+      "target": "🏦 汇丰香港",
+      "value": "https://raw.githubusercontent.com/fengsx/Shadowrocket-Rules/refs/heads/main/HSBC_HK.list"
     },
     {
       "id": "rule-0110",
-      "kind": "domain_set",
+      "kind": "rule_set",
       "noResolve": false,
       "position": 1100,
-      "target": "🔒 国内服务",
-      "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/China/China_Domain.list"
+      "target": "🏦 香港银行",
+      "value": "https://raw.githubusercontent.com/fengsx/Shadowrocket-Rules/refs/heads/main/HK_Banks_Direct.list"
     },
     {
       "id": "rule-0111",
       "kind": "rule_set",
       "noResolve": false,
       "position": 1110,
+      "target": "📈 券商服务",
+      "value": "https://raw.githubusercontent.com/fengsx/Shadowrocket-Rules/refs/heads/main/HK_Broker.list"
+    },
+    {
+      "id": "rule-0112",
+      "kind": "rule_set",
+      "noResolve": false,
+      "position": 1120,
+      "target": "DIRECT",
+      "value": "https://raw.githubusercontent.com/fengsx/Shadowrocket-Rules/refs/heads/main/Apple.list"
+    },
+    {
+      "id": "rule-0113",
+      "kind": "domain_set",
+      "noResolve": false,
+      "position": 1130,
+      "target": "DIRECT",
+      "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Apple/Apple_Domain.list"
+    },
+    {
+      "id": "rule-0114",
+      "kind": "rule_set",
+      "noResolve": false,
+      "position": 1140,
+      "target": "🔒 国内服务",
+      "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/China/China.list"
+    },
+    {
+      "id": "rule-0115",
+      "kind": "domain_set",
+      "noResolve": false,
+      "position": 1150,
+      "target": "🔒 国内服务",
+      "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/China/China_Domain.list"
+    },
+    {
+      "id": "rule-0116",
+      "kind": "rule_set",
+      "noResolve": false,
+      "position": 1160,
       "target": "🌍 非中国",
       "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Global/Global.list"
     },
     {
-      "id": "rule-0112",
+      "id": "rule-0117",
       "kind": "domain_set",
       "noResolve": false,
-      "position": 1120,
+      "position": 1170,
       "target": "🌍 非中国",
       "value": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Global/Global_Domain.list"
     },
     {
-      "id": "rule-0113",
+      "id": "rule-0118",
       "kind": "geoip",
       "noResolve": false,
-      "position": 1130,
+      "position": 1180,
       "target": "🔒 国内服务",
       "value": "CN"
     }
@@ -1326,6 +1366,6 @@
   "source": {
     "path": "Shadowrocket.conf",
     "repository": "fengsx/Shadowrocket-Rules",
-    "sha256": "96d354bf64b9ec8dbcf561c086b44db01c02dc78e1f426c7d261de042466e8e3"
+    "sha256": "618f49acc47de6881a8272d5eac41904d875554466768bf0f07b03ce709a5729"
   }
 }
