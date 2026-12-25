@@ -13,6 +13,17 @@ DOMAIN-SUFFIX,apple-relay.fastly-edge.com
 DOMAIN-SUFFIX,apple-relay.mask.apple-dns.net
 DOMAIN-SUFFIX,cp4.cloudflare.com
 DOMAIN-SUFFIX,gspe1-ssl.ls.apple.com
+DOMAIN,api-siri-prod.apple.com
+DOMAIN-SUFFIX,smp-device-content.apple.com
+DOMAIN-SUFFIX,issuer.apple.com
+DOMAIN-SUFFIX,ropes.apple.com
+DOMAIN,mask-api.fe2.apple-dns.net
+DOMAIN,mask.icloud.com
+DOMAIN,mask-h2.icloud.com
+DOMAIN,ss-cleanup-proxy-prod.us-east-1m.app.apple.com
+DOMAIN-SUFFIX,app.apple.com
+DOMAIN,apple-carry-relay.cloudflare.com
+DOMAIN-SUFFIX,apple-relay.akamaized.net
 
 # > ChatGPT
 DOMAIN-SUFFIX,chat.com
