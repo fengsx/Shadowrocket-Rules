@@ -38,7 +38,7 @@ npm run typecheck
 npx wrangler deploy --dry-run
 ```
 
-真实订阅验证是可选的，只在同时设置 `MIKI_SOURCE_URL` 与 `TOKYO_SOURCE_URL` 时运行，测试不会输出订阅 URL 或节点凭据。
+真实订阅验证是可选的，只在设置 `MIKI_SOURCE_URL` 时运行，测试不会输出订阅 URL 或节点凭据。
 
 ## Cloudflare 部署
 

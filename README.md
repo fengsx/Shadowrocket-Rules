@@ -11,7 +11,7 @@
 
 ## 快速开始
 
-GitHub Raw 是本 fork 的权威发布源；JSDMirror 仅作为国内访问镜像。规则发布与上游同步均不依赖东京服务器或 sub.qor.com.cn。
+GitHub Raw 是本 fork 的权威发布源；JSDMirror 仅作为国内访问镜像。GitHub Actions 定期同步上游。华北服务器独立拉取 main，通过编译和校验后更新国内规则镜像。
 
 1. 复制配置文件的 Raw 链接：
    `https://raw.githubusercontent.com/fengsx/Shadowrocket-Rules/refs/heads/main/Shadowrocket.conf`

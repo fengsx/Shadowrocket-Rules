@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import QRCode from "qrcode-svg";
 import { decrypt, encrypt, sha, token } from "./crypto";
-import { normalizeProxyNode, parseNodes, proxyKey, renderMihomo, renderShadowrocket } from "./core";
+import { parseNodes, proxyKey, renderMihomo, renderShadowrocket } from "./core";
 import type { Env, ProxyNode, RuleManifest } from "./types";
 
 const app = new Hono<{ Bindings: Env }>();
@@ -51,9 +51,7 @@ async function allNodes(env: Env, remoteFirst = false): Promise<ProxyNode[]> {
   const seen = new Set<string>();
   const output: ProxyNode[] = [];
   for (const row of rows.results) {
-    const proxy = normalizeProxyNode(
-      JSON.parse(await decrypt(env.MASTER_KEY, row.encrypted_payload)) as ProxyNode,
-    );
+    const proxy = JSON.parse(await decrypt(env.MASTER_KEY, row.encrypted_payload)) as ProxyNode;
     const key = proxyKey(proxy);
     if (!seen.has(key)) {
       seen.add(key);
